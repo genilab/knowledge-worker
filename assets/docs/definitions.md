@@ -24,12 +24,14 @@ and operating skills into traceable, reusable actions and workflows.
 
 ## Knowledge model
 
-The knowledge base lives under `knowledge/topics/`. Each topic will be a
-self-contained record with a stable identifier, scope, source references,
-claims or notes, relationships, and review state. Relationships will form the
-cross-topic graph; no fact may be silently detached from its source or topic
-context. The exact file schema, relationship vocabulary, and storage/query
-implementation remain to be defined after the prior-version skills are studied.
+The knowledge base lives under `knowledge/{topic}/`. Each topic folder will
+contain the standard files and subfolders established from the prior-version
+reference skills. It will be self-contained with a stable identifier, scope,
+source references, claims or notes, relationships, and review state.
+Relationships will form the cross-topic graph; no fact may be silently detached
+from its source or topic context. The exact internal schema, relationship
+vocabulary, and storage/query implementation remain to be defined after the
+prior-version skills are studied.
 
 ## Operating model
 

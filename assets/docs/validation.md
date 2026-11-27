@@ -15,7 +15,7 @@ tests passed. No portfolio-controller package or catalog entry remains.
 
 | Element | Evidence / attention required | Automated Validation | Human Validation |
 | --- | --- | --- | --- |
-| Folder structure | Controls, reusable skill baseline, `knowledge/topics/`, and `workflows/` exist. | PASS | PENDING |
+| Folder structure | Controls, reusable skill baseline, `knowledge/` (with one folder per future topic), and `workflows/` exist. | PASS | PENDING |
 | Project definitions and requirements | Definitions describe the topic-based agent knowledge manager; requirements reflect current initialization state. | PASS | PENDING |
 | Portfolio-controller removal | No portfolio-controller package or catalog entry remains. | PASS | PENDING |
 | Knowledge model | Topic schema, provenance fields, and relationship vocabulary are defined from reviewed source skills. | PENDING | PENDING |

@@ -1,9 +1,10 @@
 # Knowledge-worker project instructions
 
 Knowledge-worker is a human-governed, agent-based knowledge manager. Its
-knowledge base is structured by topics in [knowledge/topics/](knowledge/topics/)
-and connected through explicit, source-aware relationships. The project index
-shows the current controls and initialization state.
+knowledge base is structured as one folder per topic under
+[knowledge/](knowledge/): `knowledge/{topic}/`. Topics are connected through
+explicit, source-aware relationships. The project index shows the current
+controls and initialization state.
 
 The [project definitions](assets/docs/definitions.md) are authoritative for intention, purpose, configuration and the operating model. Use the [requirements](assets/docs/requirements.md) for acceptance criteria and the [validation record](assets/docs/validation.md) for evidence and human decisions.
 
