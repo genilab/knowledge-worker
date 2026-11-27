@@ -62,7 +62,7 @@ Create project action. Inspect the real target folder before changing it.
 7. **Present the result.** Show the definition, requirements, plan and baseline
    findings. The human decides whether to advance. If the owning project has an
    available portfolio-management skill, invoke it to update its own dashboard;
-   a different target does not require a controller-specific dashboard skill.
+   a different target does not require that dashboard capability.
 
 `Validate project` runs step 6 as an assessment without changing implementation.
 `Verify all` routes to `project-verify` for the comprehensive review.
