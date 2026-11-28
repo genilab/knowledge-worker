@@ -31,9 +31,9 @@ root. This portable package may be transferred as part of the approved reusable 
 2. **Select.** Choose one-loop for a single project cycle with inputs and
    assets; choose double-loop when two evidenced cycles interact. Honor an
    explicitly selected template. Apply the shared diagram-only presentation:
-   plain section headings; no overall title, subtitle, filled heading bars or
-   footer text. Add those elements only when the user specifically requests
-   them. Distinguish presentation changes from topology changes. Do not add a stewardship cycle solely to fill
+   rounded panels with high-contrast filled heading bars; no overall title,
+   subtitle or footer text unless requested. Distinguish presentation changes
+   from topology changes. Do not add a stewardship cycle solely to fill
    a design. For another purpose, use the learning workflow below.
 3. **Map.** Build a concise content map of labels, cycle steps in order,
    directed edges, maintained/generated elements, and evidence sources. For
@@ -48,8 +48,8 @@ root. This portable package may be transferred as part of the approved reusable 
    when revising and avoid creating duplicate format variants without need.
 5. **Check.** Compare every node and relationship to the map, inspect the
    rendered result at its intended size, and check text, arrows, contrast,
-   clipping, paths and links. Explicitly check the absence of overall titles,
-   subtitles, filled heading bars and footers unless requested. Keep essential
+   clipping, paths and links. Check heading contrast and the absence of overall
+   titles, subtitles and footers unless requested. Keep essential
    conditions beside the relevant node or in the text equivalent. Check one-loop zone placement or double-loop
    independence and coupling. If rendering or inspection is unavailable,
    explicitly leave visual validation PENDING. Fix observed defects.

@@ -7,3 +7,7 @@
 - Code validation [PASSED] -- The inherited package-check utility and its six unit tests were moved intact into this package; all six tests pass from the new location. Its scope remains structural checks, not behavioral proof.
 
 - Current package alignment [PASSED] -- Package files, name, trigger and catalog links checked. The verification workflow checks required files, existing code checks and the evidence-linked catalog entry.
+- Format [PASSED] -- Frontmatter, heading and ordered definition criteria pass structural checks.
+- Guidelines [PASSED] -- Instructions separate assessment, implementation and sharing, with portable paths.
+- Structure [PASSED] -- Required files, catalog entry, documented code justification and tests are present.
+- Operation [PASSED] -- The workflow specifies requirement-by-requirement evidence and catalog refresh; the validator and six unit tests pass.

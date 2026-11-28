@@ -31,6 +31,10 @@ confirmations unless their content or dependencies have changed.
    path and evidence. Confirmed discrepancies are FAILED. If evidence is
    unavailable, record PENDING unless another check failed. Mark PASS when all
    applicable checks pass. Route findings to the index owner for correction.
+   When the project's master index is configured with knowledge-report and topic
+   tables, check reports created from knowledge and topic records against their
+   respective tables. Project control documents are not knowledge reports;
+   preserve both tables and report missing, stale or misclassified entries.
 4. Assess the project end to end against definitions, requirements, actual
    implementation, the Operations dispatcher in AGENTS.md, documents, applicable
    README, source provenance, release profile and existing pending findings.
@@ -67,6 +71,15 @@ confirmations unless their content or dependencies have changed.
    review. Use N/A with a reason when a check or review does not apply. Do not
    infer human approval from automated checks. Pending actions
    list concrete remaining work and can become empty when resolved.
+   Use this exact review-row order: Folder structure; Project definitions and
+   requirements; Requirement alignment; Skill alignment; Master index
+   (INDEX.md); any other project-owned indexes in a deterministic order;
+   AGENTS.md; README.md; Infographics. Keep README.md and Infographics last.
+   Place detailed findings under the applicable row or in Pending Actions, not
+   as extra rows that interrupt the sequence. Use one Requirement alignment and
+   one Skill alignment row. Pending Actions are concise actionable list items.
+   Partial automated checks must preserve this layout and mark unassessed work
+   PENDING; they must not imply full verification or human acceptance.
 6. Present the next item and its evidence. `Start process` resumes the review;
    `Verified` records human PASS only for the current item and current version, updates the
    report, then presents the next item. For Requirement alignment, present the summary once. Confirmation accepts the assessment as reported and advances to Skill alignment. Present the skill totals and findings once. Its confirmation advances to the master index. Individual requirement outcomes change only with new evidence. Discuss and apply authorized corrections

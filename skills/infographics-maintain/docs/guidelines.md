@@ -56,11 +56,10 @@ the evidence. Structural conformance alone cannot pass visual validation.
 
 ## Shared presentation default
 
-Render only the diagram. Omit an overall title, subtitle, header banner and
-footer, including explanatory bottom strips. Use plain, readable section and
-subsection headings without filled boxes or colored bars. Retain useful node
-cards, panel outlines, pale body-card fills, icons, arrows and central purpose
-callouts; the prohibition concerns title/heading decoration, not every shape.
+Render only the diagram. Omit an overall title, subtitle and footer, including
+explanatory bottom strips. Use rounded outlined panels with high-contrast filled
+heading bars, bold labels, consistent friendly outlined icons, pale body cards,
+clear arrows and navy, teal and warm accents, adapted to the target's branding.
 Keep comfortable margins without reserving title/footer bands. Never remove
 cycle stages, governance conditions or meaningful connectors to simplify style.
 Place essential conditions next to the relevant node or in the accompanying
@@ -69,23 +68,24 @@ text equivalent rather than restoring a footer.
 This default applies to one-loop and double-loop views. Explicit user requests
 can add a title or footer to an individual deliverable; record that override.
 It does not remove titles, subtitles or badges from the surrounding README.
-The original reference's dark header bands and footer remain source observations,
-not current rendering instructions.
+The approved reference uses three panels and filled heading bars, with no overall
+title or footer. Its icons are illustrative: do not infer a database, topic
+relationship, runtime or capability; derive target content from evidence.
 
 ## Reusable generation and revision guidance
 
 Generation brief: Render a diagram-only {template} view for {project}. Use
 {evidenced_content_map}, {ordered_cycles} and {directed_relationships}. Follow
-{layout_contract}. Use plain section headings, consistent icons, clear arrows,
-pale body cards and a restrained palette. Omit overall title, subtitle, filled
-heading bars and all footer text. Preserve essential controls in node labels or
+{layout_contract}. Use high-contrast filled panel headings, consistent icons,
+clear arrows and pale body cards. Omit overall title, subtitle and footer text.
+Preserve essential controls in node labels or
 the text equivalent. Save the result and available source or reproduction brief
 under the project's assets/diagrams/.
 
 Revision brief: Preserve the existing {content_map}, cycle order, connectors,
-asset lifecycle distinctions and icons. Remove the overall title, subtitle,
-filled section/subsection header bars and footer text/strips. Keep section
-headings as plain text; retain body cards and central purpose callouts. Reflow
+asset lifecycle distinctions and icons. Remove the overall title, subtitle and
+footer text/strips. Retain or add high-contrast filled panel heading bars, body
+cards and central purpose callouts. Reflow
 spacing for a diagram-only composition. Do not add or remove operational steps.
 
 Check the output against the complete prompt and its explicit exceptions.

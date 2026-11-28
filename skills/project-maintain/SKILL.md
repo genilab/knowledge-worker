@@ -8,6 +8,12 @@ description: Initialize a project from its existing or cloned folder through an 
 Use `Initialize project [name]` in the intended project folder. A cloned
 baseline is a supported starting point; do not offer or require a separate
 Create project action. Inspect the real target folder before changing it.
+Resolve all project paths from the target root, wherever it is cloned. Treat
+the cloned repository URL and source definitions as baseline provenance, not
+the target's identity or release destination. Confirm the target destination
+before changing a remote or publishing; never push to the inherited source
+remote merely because it is configured. Reassess copied validation statuses
+against the target rather than treating source evidence as target acceptance.
 
 ## Initialization workflow
 
@@ -27,6 +33,13 @@ Create project action. Inspect the real target folder before changing it.
    intention, purpose and a brief overview of the cycle and the activities it covers.
    Use `agent-maintain` to establish the dispatcher in the target's AGENTS.md from the target's agreed actions and available skills.
    Present for HITL review.
+   Confirm whether the target is public, private, or local-only; ask when the
+   user has not already established this. Record the confirmed release profile
+   independently of whether a remote exists. A public project requires a root
+   README; a private or local-only project does not unless directly requested.
+   Preserve an inherited or existing README and report its applicability; remove
+   it only on explicit request. Include the README decision in the plan and
+   validation; an absent, unrequested private/local README is N/A.
 3. **Derive requirements.** After the human confirms the definitions, work
    interactively from them to identify project structure, capabilities, cycles,
    constraints and acceptance checks. Record a concise Requirements / How to
@@ -57,7 +70,10 @@ Create project action. Inspect the real target folder before changing it.
    project documents, flat skill inventory, links and the configured cycle/action/
    workflow/skill map in AGENTS.md against the format and routing checks in `agent-maintain`. Run the index-freshness step in
    [project-verify](../project-verify/SKILL.md) for every project index. For the skills index, compare active packages with their alignment cells and evidence links. Record the catalog findings in the single Skill alignment item. Replace the Latest Automated Validation section with the date, baseline scope, results and outstanding findings. Keep review items in the status table and pending actions in
-   `assets/docs/validation.md`. Report missing evidence honestly. A basic pass
+   `assets/docs/validation.md`, preserving the canonical section and review-row
+   order specified by project-verify even for partial runs. Consolidate findings
+   into those rows and actionable pending items; do not add ad hoc review rows.
+   Report missing evidence honestly. A basic pass
    does not substitute for Verify all or human approval.
 7. **Present the result.** Show the definition, requirements, plan and baseline
    findings. The human decides whether to advance. If the owning project has an
@@ -93,9 +109,12 @@ adopt wholesale; do not overwrite them or silently discard customizations:
    Historical status is not evidence of the new implementation's behavior.
 4. Reconcile the target's `AGENTS.md` and master index with its actual actions,
    navigation, controls and applicable skills. Keep target-specific instructions.
+   Do not create directory-level README files as part of initialization; use
+   the configured indexes and controls for navigation and documentation.
 5. When applicable or requested, use `infographics-maintain` and
    `readme-maintain` to create or revise the infographic and README, retaining
-   editable sources, provenance and evidence. Public targets require both.
+   editable sources, provenance and evidence. Public targets require both;
+   private/local targets do not require a README unless directly requested.
 6. Run `Validate project`, test changed components against requirements, and
    record automated findings and pending human decisions. Use `project-verify`
    when full verification is requested; basic validation is not acceptance.

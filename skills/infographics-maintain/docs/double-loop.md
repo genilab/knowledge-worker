@@ -23,7 +23,7 @@ distinct responsibilities and their feedback relationship.
 
 Use a landscape canvas with two similarly sized rounded rectangular panels
 side by side, separated by a narrow gutter for coupling arrows and captions.
-Use plain text panel headings without filled header bands, a pale or white body,
+Use filled high-contrast panel heading bars, a pale or white body,
 a clockwise ring of icon-and-label steps and a warm rounded purpose callout at
 each center. Omit an overall title, subtitle and footer; fit the canvas to the
 diagram with comfortable margins. Keep each loop independently readable; the middle gutter is not a third
@@ -46,14 +46,13 @@ explicit request to match the source, retaining captions that disambiguate them.
 
 ## Style
 
-Use dark navy plain text headings and outlines, very pale blue body fills, teal connectors
+Use dark navy heading bars and outlines, contrasting light heading text, very pale blue body fills, teal connectors
 and accents, and warm amber purpose callouts. Use simple outlined icons with
 consistent stroke weight, bold short step labels and smaller supporting text.
 These are reference-derived style defaults, not mandatory branding for every
-project. Apply the shared diagram-only presentation: no overall title, subtitle,
-filled heading bars or footer unless explicitly requested. Maintain contrast and
-a textual equivalent when icons are omitted. The original reference used filled
-header bands and a footer; those observed features are superseded by this default.
+project. Apply the shared diagram-only presentation: no overall title, subtitle
+or footer unless explicitly requested. Maintain contrast and a textual equivalent
+when icons are omitted.
 
 ## Adaptation
 
@@ -80,8 +79,8 @@ left panel, labeled {operational_loop_name}, arrange {operational_steps_and_edge
 around {operational_purpose}. In the right panel, labeled {stewardship_loop_name},
 arrange {stewardship_steps_and_edges} around {stewardship_purpose}. In the gutter,
 show {governance_influence} toward operations and {outcome_feedback} toward
-stewardship. Apply {style} with plain section headings; omit overall title,
-subtitle, filled heading bars and footer. Keep {essential_controls} beside their
+stewardship. Apply {style} with filled panel headings; omit overall title,
+subtitle and footer. Keep {essential_controls} beside their
 nodes or in the text equivalent. Save source and
 export beneath the project's assets/diagrams/.
 
@@ -89,6 +88,6 @@ export beneath the project's assets/diagrams/.
 
 Confirm two independent closed cycles, correct order and purposes, legible
 coupling captions and directions, accurate governance boundaries and supported
-control semantics. Check the absence of overall title, subtitle, filled heading
-bars and footer unless requested. Check that changing project labels preserves the reusable model.
+control semantics. Check heading contrast and the absence of overall title,
+subtitle and footer unless requested. Check that changing project labels preserves the reusable model.
 Apply common storage, link, evidence and rendered-readability checks.

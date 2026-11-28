@@ -22,22 +22,25 @@ separate validation skill or restart its build workflow from verification.
 ## Build Workflow
 
 1. Confirm that the project is public or that the human directly requested a
-   README; otherwise mark this work N/A.
+   README; otherwise mark this work N/A. This applies to the project-root
+   README. Create a nested README only when the user explicitly requests one;
+   existing nested READMEs may still be assessed when in scope.
 2. Read the approved project intention, configuration, cycle, requirements,
    and current implementation evidence.
-3. Define the project banner configuration with the human. Start with the
-   standard banner sequence below, omit only a banner that is genuinely not
-   meaningful, and place project-specific additions after the standard set.
-4. Draft or revise the README using the required format below. Plan the
-   smallest useful operations and scenario examples with the human.
+3. Determine applicable banner values from project evidence. Use the standard
+   sequence below; omit a category when it is inapplicable or unconfirmed.
+   Never infer a Python support version or license from a badge.
+4. Draft or revise the README using the required format below. Use the target's
+   own purpose, cycle, setup, actual actions and evidence; do not copy the
+   reference project's identity or unsupported capabilities.
    Select an available infographic capability from the project skills index
    when maintaining the overview. Follow its applicable template; otherwise
    use inputs/instructions on the left, the project cycle in the middle and
    maintained/generated elements on the right. Save all infographic files and
    editable sources in the target project’s `assets/diagrams/`, and embed them
    with document-relative paths and descriptive alt text. Default to diagram-only
-   visuals: plain section headings; no overall title/subtitle, filled heading
-   bars or footer text unless requested. Keep the README’s own title and
+   visuals: filled high-contrast panel headings; no overall title/subtitle or
+   footer text unless requested. Keep the README’s own title and
    surrounding sections; this presentation rule applies inside the image.
 5. Present the README and infographic for HITL review; correct any unsupported
    claim.
@@ -46,27 +49,32 @@ separate validation skill or restart its build workflow from verification.
 
 ## README Format
 
-1. **Title** — the project name.
-2. **One-line definition** — a concise statement of what the project is and
-   its primary result.
+1. **Title** — the project name, centered in a GitHub-compatible top-level
+   heading (`<h1 align="center">…</h1>`).
+2. **One-line definition** — a centered catchphrase, aligned with the project's
+   confirmed repository description when available.
 3. **Infographics** — embed the project overview from the project's
    `assets/diagrams/` using its actual filename and descriptive alt text.
    Include its operating cycle when that improves understanding.
-4. **Banners** — compact, readable project indicators in this standard order:
-   status; release profile; version; implementation type; number of active
-   skills or operations; verification state. Omit an indicator only when it is
-   not meaningful. Define any project-specific banners during README planning
-   and append them after the standard sequence.
-5. **Overview** — derived from the approved intention. Include **Why do we
-   need this?** as a subsection.
-6. **Getting Started** — how to initiate the project and the concrete result
-   that the first action creates.
-7. **Operations** — the basic actions and expected results. Plan only the
-   examples needed to explain real use.
-8. **Folder Structure** — the project folders and what each contains.
-9. **Examples** — optional. Ask the human whether examples are needed. When
-   included, use scenario-validation evidence and present each as **Need →
-   Command → Result**.
+4. **Banners** — immediately below the infographic, center applicable indicators
+   in this order: Agent Skills, Python version, skill count, license. Derive
+   values from the target's implementation, declared or verified Python version
+   (label its scope accurately), current skill count, and actual license. Do not
+   copy example values or imply a license without evidence.
+5. **Overview** — describe the project's intention and purpose, then introduce
+   its ordered operating cycle as centered stages and arrows. Include **Why do
+   we need this?** with concise benefits and features as bullets.
+6. **Getting started** — provide usable target-specific setup, including cloning
+   and release archives when applicable and verified. Explain how to start and
+   handle the inherited source remote when relevant.
+7. **Available actions** — list actual user-invoked actions and their results;
+   distinguish agent requests from shell commands. Do not present planned or
+   blocked capabilities as working. Include examples only when requested and
+   supported by evidence.
+
+Do not add a folder-structure section or separate limitations section by
+default. Explain material limitations where needed for user decisions; keep
+detailed findings in project validation records.
 
 ## Infographic references
 
@@ -112,21 +120,21 @@ separate validation skill or restart its build workflow from verification.
    the assessment as not applicable; do not create a README to perform a check.
 2. Read the approved project definitions, requirements, validation record,
    operating cycle, release configuration, README, and infographic.
-3. Check that the README follows the required order: title, one-line
-   definition, infographic, banners, overview with Why do we need this?,
-   getting started, operations, folder structure, and optional examples.
-4. Check that the baseline banner sequence is status; release profile; version;
-   implementation type; active skills or operations count; verification state.
-   Confirm that omissions are justified and project-specific banners follow the
-   baseline.
+3. Check the required order: centered title and catchphrase, infographic,
+   centered banners, overview with centered cycle and Why do we need this?
+   benefits, getting started, and available actions. Do not require a folder
+   structure or separate limitations section.
+4. Check the applicable banner order: Agent Skills, Python version, skill count,
+   license. Verify each value and its scope against target evidence; unconfirmed
+   values must not be presented as fact.
 5. Check that the README accurately states its purpose, rationale, cycle,
    status, getting-started guidance, operations, links, and public-release
    boundaries. Check that optional examples use Need → Command → Result and
    scenario-validation evidence.
 6. Check that the infographic represents the approved cycle and contains no
    unsupported, private, or misleading content. Check the selected template’s
-   layout and arrow semantics. Check diagram-only presentation: plain headings,
-   no overall title/subtitle, filled heading bars or footer text unless requested.
+   layout and arrow semantics. Check diagram-only presentation: high-contrast
+   panel headings, no overall title/subtitle or footer text unless requested.
    Do not apply these image rules to the README’s own headings. Confirm all infographic files and editable
    sources are beneath the target project’s `assets/diagrams/`, embeds resolve
    relative to their document, and alt text describes the view. Inspect the

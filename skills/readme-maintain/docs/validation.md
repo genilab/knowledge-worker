@@ -5,4 +5,8 @@
 - Unified operation [PASSED] -- Modes route creation/revision through building and checks; Validate/Verify route directly to assessment. The instructions forbid recursive build calls and silent implementation changes during assessment.
 - Consistency [PASSED] -- Catalog entries and active controller mappings use the surviving maintain skill. Assessment findings stay in the existing project or package validation record; no additional logs are created.
 
-- Current package alignment [PASSED] -- Package files, name, trigger and catalog links checked. The README format and verification workflow cover applicable documents and resolve embeds from their containing document.
+- Current package alignment [PASSED] -- Format and verification instructions reflect the current README layout; banner verification is an artifact-level responsibility.
+- Format [PASSED] -- Frontmatter, heading and ordered definition criteria pass structural checks.
+- Guidelines [PASSED] -- Scope distinguishes applicable README work, assessment and publication.
+- Structure [PASSED] -- Required files and one catalog entry exist.
+- Operation [PASSED] -- Instructions specify README applicability, format, relative embeds and assessment checks.

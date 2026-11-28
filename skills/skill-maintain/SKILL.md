@@ -87,6 +87,11 @@ skills/{skill-name}/
 2. **Check requirements.** Assess every requirement against the file or code
    that implements it. Confirm the definition and validation records use the
    required formats.
+   Assess instruction-only packages from their instructions, supporting files,
+   scope and catalog evidence; do not require scenarios, target-specific
+   evidence or live execution for skill alignment. Identify missing package
+   details and real defects independently. A static pass does not establish
+   operational behavior, target readiness or human approval.
    Assess whether the frontmatter description and index entry describe a
    concrete trigger, capability, expected result, and boundary consistent with
    the implemented workflow. Compare the catalog trigger and scope with neighboring entries to identify ambiguous routing.

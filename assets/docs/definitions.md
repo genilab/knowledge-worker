@@ -1,50 +1,79 @@
 ---
 project: Knowledge-worker
 source_only_skills: []
-release_profile: local
-project_github: null
+release_profile: public
+project_github: https://github.com/genilab/knowledge-worker.git
 ---
 
 # Knowledge-worker Definitions
 
-## Intention
+## Definitions
 
-Create a human-governed, agent-based knowledge manager whose knowledge base is
-organized by topics and connected as a graph. It must turn supplied knowledge
-and operating skills into traceable, reusable actions and workflows.
+**Intention:** Provide a human-governed, agent-based framework to organize,
+learn, search and use a topic-structured knowledge base for reports.
 
-## Purpose
+**Purposes:**
 
-- Capture knowledge with its source, context, and confidence preserved.
-- Organize knowledge into explicit topic nodes and typed relationships.
-- Let specialized agents retrieve, curate, reconcile, and maintain knowledge
-  within clear human-review boundaries.
-- Convert the prior-version skills the user supplies into documented
-  definitions, operating workflows, and project skill packages.
+- Organize knowledge in scoped topics with an overview and a list of registered
+  documents and their short summaries.
+- Register each document with its original source reference, summary,
+  description and an optional useful transcription.
+- Help people and agents find and inspect knowledge and create reports from it.
+- Provide reusable actions and skills with clear human-review boundaries.
+- Let a target project start from a portable clone of the project baseline.
 
 ## Knowledge model
 
-The knowledge base lives under `knowledge/{topic}/`. Each topic folder will
-contain the standard files and subfolders established from the prior-version
-reference skills. It will be self-contained with a stable identifier, scope,
-source references, claims or notes, relationships, and review state.
-Relationships will form the cross-topic graph; no fact may be silently detached
-from its source or topic context. The exact internal schema, relationship
-vocabulary, and storage/query implementation remain to be defined after the
-prior-version skills are studied.
+The knowledge base lives under `knowledge/{topic}/`. The [knowledge schema](../../skills/topic-create/docs/knowledge-schema.md)
+defines one topic `info.md` and a `source/` subfolder containing one
+`{document}_info.md` per registered document, with an optional
+`{document}_source.md` transcription. The master
+`INDEX.md` lists reports created from knowledge and knowledge
+topics in separate tables; project control documents are not knowledge reports.
+Claims retain source attribution. Connecting related topics is
+not a supported feature.
 
-## Operating model
+## Operating cycle overview
 
-The project uses the standard intention → requirements → implementation →
-validation → documentation → verification → release cycle. Its domain actions
-are ingest knowledge, curate topics, maintain relationships, retrieve answers,
-and audit knowledge quality. Initial action workflows are intentionally
-provisional: the supplied prior-version skills are the evidence base for
-defining their agent roles, inputs, outputs, handoffs, safeguards, and
-project-specific skill packages.
+This project is a reusable baseline: a target project can start by cloning its
+repository and running `Initialize project` in the clone. Instructions and
+skills resolve paths from the clone's root, independent of machine, parent
+folder or hosting environment. Initialization adapts target identity and
+configuration while preserving source provenance and existing work. A clone's
+inherited remote identifies the source until a target destination is confirmed;
+it does not authorize publication there.
+
+The public README uses the user-approved [three-panel knowledge-work infographic](../diagrams/knowledge-worker-two-loop-architecture-v2.png)
+as the visual standard. Its connectors and agents are a conceptual illustration,
+not proof of topic-linking functionality, a graph database implementation or a
+required multi-agent runtime.
+
+The knowledge cycle is **create a topic → learn information → search
+information → create reports**. Topic creation establishes a scoped place for
+knowledge. Learning retains original source references, summarizes documents,
+and decides whether a transcription is useful.
+Search finds relevant knowledge, and report creation communicates it for a
+purpose. Actions may be requested independently when their preconditions hold.
+The current show action provides read-only topic inspection; broader search and
+report creation need dedicated workflows and validation. The dispatcher in
+AGENTS.md defines actions and human handoffs.
+
+The project-development lifecycle is **intention → requirements →
+implementation → validation → documentation → verification → release**.
+Intention and requirements establish the outcome and acceptance criteria;
+implementation delivers bounded work; validation checks it; documentation
+keeps evidence current; verification reviews the project as a whole; and
+release delivers only to an authorized destination. Skill maintenance supports
+the cycle. Human review and source provenance apply throughout.
+
+The included skill-package validator supports Python 3.12 and 3.15; the knowledge
+workflows are instruction-based. The project is distributed under the MIT
+license in [LICENSE](../../LICENSE).
 
 ## Initialization boundary
 
-This is a local, unconnected project initialized from a reusable baseline. Its
-portfolio-controller package was intentionally excluded.
-No prior-version skills have yet been received, assessed, or incorporated.
+This project was initialized locally from a reusable baseline. Its public
+repository is https://github.com/genilab/knowledge-worker; publication of local
+changes remains a separate authorized action.
+Prior-version skills were supplied as references. Their complete topic schema
+was absent from the archive.

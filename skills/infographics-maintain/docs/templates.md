@@ -2,8 +2,8 @@
 
 | Template | Select when | Required composition | Provenance and maturity |
 | --- | --- | --- | --- |
-| [one-loop](one-loop.md) | Explain one project cycle, its inputs and the elements it maintains or generates. | Left inputs/instructions; center project cycle; right maintained/generated elements. | Explicit user layout instruction; diagram-only pilot rendered and inspected; approved by the user for incorporation. |
-| [double-loop](double-loop.md) | Explain an operational cycle and a distinct stewardship cycle that governs and improves it. | Two adjacent cycle panels, central coupling captions and purpose at each center; plain headings and no footer. | Reverse-engineered supplied reference; source attribution in owning project control record; specification implemented, rendered pilot pending. |
+| [one-loop](one-loop.md) | Explain one project cycle, its inputs and the elements it maintains or generates. | Left inputs; center cycle and review; right maintained/generated elements; filled panel headings. | Current project infographic approved as the standard reference; adapt content to target evidence. |
+| [double-loop](double-loop.md) | Explain an operational cycle and a distinct stewardship cycle that governs and improves it. | Two adjacent cycle panels, coupling captions and purposes; filled panel headings. | Generalized two-cycle template; shared styling does not change topology. |
 
 For each future template, add one row and a concise specification using the same
 fields: Purpose, Content slots, Layout, Relationships, Style, Adaptation and
@@ -18,9 +18,8 @@ or the structural layout contracts.
 
 ## Shared presentation profile
 
-Both templates use diagram-only presentation: plain section/subsection headings;
-no overall title, subtitle, filled heading bars or footer text. Body cards,
-icons, arrows and purpose callouts remain available. This shared style revision
-changes presentation, not the one-loop or double-loop topology. Read the common
-[guidelines](guidelines.md) for generation/revision prompts and checks. Treat the
-original reference's decorative headers and footer as superseded source styling.
+Both templates use diagram-only presentation with high-contrast filled panel
+headings, outlined panels, readable labels and consistent icons; omit an overall
+title, subtitle and footer. The current project infographic is the approved
+one-loop reference. Shared styling does not change either template's topology.
+Read the common [guidelines](guidelines.md) for generation and checking.

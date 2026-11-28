@@ -15,8 +15,11 @@ Use for `Maintain documentation {project}`.
    Maintain definitions.md, requirements.md and its configured single QA report
    validation.md in that project; preserve existing evidence during migration.
    keep README, AGENTS and indexes at their configured locations, and skill
-   documents within each skill. If target access is unavailable, report PENDING
+   documents within each skill. Workflow summaries belong in the dispatcher and
+   detailed procedures in owning skills, not a separate workflow directory. If target access is unavailable, report PENDING
    rather than writing an alternative copy in the controller.
+   Respect the target's master-index scope: where it lists knowledge reports and
+   topics, do not register project control documents as knowledge reports.
    Use exactly four YAML keys in project definitions, in this order: `project`,
    `source_only_skills`, `release_profile`, `project_github`. Use the confirmed
    project name, a list of source-only package names (empty when none), the
@@ -34,7 +37,9 @@ Use for `Maintain documentation {project}`.
    placement, links, cycle/action mappings and implementation evidence. Record
    findings in the review-item table. Preserve the separate Latest Automated Validation summary between Pending Actions and Validation Status. Its writer refreshes it after an automated run. Use the dashboard columns Element, Evidence /
    attention required, Automated Validation, Human Validation, with PASS, FAILED
-   or PENDING recorded independently. Coordinate updates with project-verify.
+   or PENDING recorded independently. Follow project-verify's canonical review-row
+   order and consolidate findings into its existing items rather than adding
+   ad hoc rows. Coordinate updates with project-verify.
    For Validate/Verify documentation requests, run inspection and these checks
    without rewriting documents; README assessment uses readme-maintain in
    assessment-only mode. Then present the documentation set for HITL review and correct unsupported,
@@ -49,3 +54,6 @@ Use for `Maintain documentation {project}`.
   evidence.
 - Do not create a README for a private or local project unless directly
   requested.
+- Do not create directory-level README files for navigation, placeholders or
+  routine documentation. Use the project's indexes, controls and skill
+  packages; create a nested README only on a direct user request.

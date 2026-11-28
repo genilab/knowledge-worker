@@ -13,13 +13,12 @@ evidence to create or revise the README and its infographic. The human reviews
 the result. `readme-maintain` assesses the README before publication or change;
 the approved evidence is included in the next project-validation gate.
 
-The required order is Title, one-line definition, Infographics, Banners,
-Overview with a Why do we need this? subsection, Getting Started, Operations,
-Folder Structure, and optional Examples. The banner baseline is status, release
-profile, version, implementation type, active skills or operations count, and
-verification state. A project may omit an inapplicable baseline indicator and
-append project-specific banners after the baseline. Examples are created only
-when the human requests them and use Need → Command → Result.
+The required order is centered title and catchphrase, infographic, centered
+banners, overview with centered cycle and benefits, getting started, and
+available actions. The banner baseline is Agent Skills, Python version, skill
+count, and license, using applicable values supported by target evidence.
+Folder structure and a separate limitations section are not defaults. Explain
+material limitations where needed; examples require a human request and evidence.
 
 This skill is instruction-only because the narrative and visual content require
 project-specific judgment.
