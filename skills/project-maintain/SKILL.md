@@ -5,6 +5,8 @@ description: Initialize a project from its existing or cloned folder through an 
 
 # Initialize Project
 
+During baseline installation, retain the reusable document-maintain package. After the target has its skill baseline and its own AGENTS.md, run `python3 -B skills/document-maintain/code/inherit_writing.py TARGET` from the approved source checkout. A clone that already contains the approved baseline can run this command against itself with `.` as the target. The installer transfers the versioned writing files and pull-request check, and adds the target-relative guide link. Review any reported file conflict before merging. Record the writing baseline version and upstream revision in the target requirements. Keep project supplements separate. Run `python3 -B skills/document-maintain/code/validate_writing.py` from the target during initialization and every Validate project action. Record the counts and findings in Latest Automated Validation.
+
 Use `Initialize project [name]` in the intended project folder. A cloned
 baseline is a supported starting point; do not offer or require a separate
 Create project action. Inspect the real target folder before changing it.

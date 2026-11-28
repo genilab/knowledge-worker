@@ -12,8 +12,7 @@ approved configuration and release profile, creates or revises only that set,
 and presents it for HITL review. It delegates an applicable public README to
 `readme-maintain` and supplies approved evidence to project validation.
 
-This skill is instruction-only because documentation needs project-specific
-judgment.
+Python is justified for reproducible guide integrity, discovery, phrase checks and portable installation. The scripts use the standard library. Unit tests cover prose boundaries, source files, integrity failures and repeat installation.
 
 ## Requirements
 

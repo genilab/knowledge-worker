@@ -5,6 +5,8 @@ description: Create or revise the minimal documentation required by a project's 
 
 # Maintain Documentation
 
+Use the [TeamK writing guide](docs/writing-style.md) for authored prose. The v1 guide preserves the archived Reviewer file `guidelines/writing-style.md` at revision `25646e63cc1fcd72e6b76f890ebf9f3a5a0f82f2`. TeamK maintains the portable baseline. Use a separate local supplement for domain conventions. Cite sources and retain meaningful uncertainty. The checker flags selected phrases in Markdown as warnings. Mark verbatim passages with Markdown block quotes or double quotation marks. Review the rest of the guide during editing.
+
 Use for `Maintain documentation {project}`.
 
 ## Workflow
