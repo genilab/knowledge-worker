@@ -9,7 +9,7 @@
 - O4 Historical one-loop pilot [PASSED] -- A previous seven-stage, three-zone pilot was rendered and inspected; its plain headings are historical and do not override the current filled-heading standard.
 - O5 Workflow boundaries [PASSED] -- Static routing review separates Maintain infographic and Learn infographic template from cycle design, whole-README work and publication. README core instructions select available capabilities using the core capability when available; inventory is checked by the project catalog.
 - O6 Compatibility exercise [PASSED] -- The archive and garden content-map exercises retained their distinct layout contracts and assets/diagrams/ destinations. A purple-header learning exercise exposed ambiguity about purpose-wide versus template-only scope; the workflow/catalog now require one scoped rule applied across matching layouts and project-only preferences kept in project records. Content maps do not constitute end-to-end execution.
-- Code validation [PASSED] -- N/A for this instruction-only package; the existing repository validator and all six validator unit tests pass.
+- Code validation [PASSED] -- N/A for this instruction-only package; the package has no executable code.
 - Human review [PASSED] -- On 2026-11-28 the user approved the current three-panel infographic as the new standard; other target artifacts require their own review.
 
 - O7 Shared presentation and guidance [PASSED] -- The approved filled panel headings, outlined panels and diagram-only presentation are propagated through common guidelines, both templates, prompts and README guidance; no overall title or footer is the default.

@@ -54,8 +54,9 @@ knowledge. Learning retains original source references, summarizes documents,
 and decides whether a transcription is useful.
 Search finds relevant knowledge, and report creation communicates it for a
 purpose. Actions may be requested independently when their preconditions hold.
-The current show action provides read-only topic inspection; broader search and
-report creation need dedicated workflows and validation. The dispatcher in
+Show knowledge displays a topic or the inventory. Search knowledge returns
+attributed findings from registered records. Create report saves a cited local
+report and adds it to the master index for human review. The dispatcher in
 AGENTS.md defines actions and human handoffs.
 
 The project-development lifecycle is **intention → requirements →

@@ -4,7 +4,7 @@
 - Guidelines [PASSED] -- The revised instructions retain preservation, repository scope, human acceptance and publication rules.
 - Structure [PASSED] -- The entry point routes to definitions, requirements, validation and the skill index.
 - Operations [PASSED] -- Walked the verification and instruction-maintenance routes to their respective skill packages. The skill specifies findings for review requests.
-- Dispatcher coverage [PASSED] -- The entry point identifies both cycles and routes current actions; planned report creation is marked pending. Static inspection only.
+- Dispatcher coverage [PASSED] -- The entry point identifies both cycles and routes topic display, query-based search and report creation to their respective packages. Static inspection only.
 
 - Current package alignment [PASSED] -- Package files, name, trigger and catalog links checked. SKILL.md specifies the cycle, five dispatcher columns, relative links and review mode.
 - Format [PASSED] -- Frontmatter, heading and ordered definition criteria pass structural checks.

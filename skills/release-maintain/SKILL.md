@@ -28,8 +28,9 @@ separate validation skill or restart its build workflow from verification.
 3. Assemble the release package and preflight evidence without publishing it.
 4. Run the Verification Workflow and present its findings with the proposed release
    for HITL authorization.
-5. Execute only the authorized release destination. Record the result in the
-   project index and validation evidence.
+5. Release only to the authorized destination. Record the result in the project
+   validation evidence. Update a release index only where the target maintains one;
+   preserve knowledge-report and topic tables.
 
 ## Constraints
 
@@ -53,8 +54,8 @@ separate validation skill or restart its build workflow from verification.
    Where an approved source baseline is required, assess the recorded source
    revision, expected packages and approved customizations against the release
    contents. Missing evidence stays pending; do not infer a pass from a catalog.
-4. Record one evidence-based finding per assessment in the project
-   `validation.md`.
+4. Record assessment evidence in the applicable existing review rows and
+   pending actions of the project validation record, following its approved format.
 5. Present the release recommendation, failures, and pending decisions for
    HITL authorization. Never authorize or execute a release.
 

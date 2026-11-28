@@ -5,7 +5,7 @@ description: Register supplied documents in a topic with source links, summaries
 
 # Learn Information
 
-Read [the knowledge schema](../topic-create/docs/knowledge-schema.md), owned by topic-create, and the [learning guidelines](docs/learning-guidelines.md). Resolve the project root as the directory containing this package's `skills/` tree, and use its `knowledge/` directory and root `INDEX.md`. Reject path escapes and symlinks outside the root. Before writes, confirm the topic and the master index's Knowledge topics table. Preserve existing content and source locations.
+Read [the knowledge schema](../topic-create/docs/knowledge-schema.md), owned by topic-create, and the [learning guidelines](docs/learning-guidelines.md). Resolve the project root as the directory containing this package's `skills/` tree, and use its `knowledge/` directory and root `INDEX.md`. Keep managed topic records and all writes inside the root, including when resolving symlinks. An explicitly supplied external original may be read in place when authorized. Preserve its reference. Before writes, confirm the topic and the master index's Knowledge topics table. Preserve existing content and source locations.
 
 ## Workflow
 

@@ -34,8 +34,9 @@ confirmations unless their content or dependencies have changed.
    unavailable, record PENDING unless another check failed. Mark PASS when all
    applicable checks pass. Route findings to the index owner for correction.
    When the project's master index is configured with knowledge-report and topic
-   tables, check reports created from knowledge and topic records against their
-   respective tables. Project control documents are not knowledge reports;
+   tables, inventory Markdown reports under `reports/` (or the report directory
+   specified in target definitions) and topic overviews under `knowledge/`. Compare
+   each inventory against its table in both directions. Project control documents are not knowledge reports;
    preserve both tables and report missing, stale or misclassified entries.
 4. Assess the project end to end against definitions, requirements, actual
    implementation, the Operations dispatcher in AGENTS.md, documents, applicable

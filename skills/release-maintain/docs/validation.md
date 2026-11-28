@@ -6,7 +6,7 @@
 - Unified operation [PASSED] -- Modes route creation/revision through building and checks; Validate/Verify route directly to assessment. The instructions forbid recursive build calls and silent implementation changes during assessment.
 - Consistency [PASSED] -- Catalog entries and active controller mappings use the surviving maintain skill. Assessment findings stay in the existing project or package validation record; no additional logs are created.
 
-- Current package alignment [PASSED] -- Package files, name, trigger and catalog links checked. The build and verification workflows specify the configured destination, QA report and authorization decision.
+- Current package alignment [PASSED] -- Package files, name, trigger and catalog links checked. The build and verification workflows specify the configured destination, QA report and authorization decision. Release recording preserves indexes reserved for knowledge reports and topics.
 - Format [PASSED] -- Frontmatter, heading and ordered definition criteria pass structural checks.
 - Guidelines [PASSED] -- Instructions separate readiness assessment, human authorization and release execution.
 - Structure [PASSED] -- Required files and one catalog entry exist.

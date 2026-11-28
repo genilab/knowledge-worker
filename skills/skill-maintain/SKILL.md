@@ -131,5 +131,5 @@ skills/{skill-name}/
 ## Package Check Utility
 
 Run `python3 skills/skill-maintain/code/validate_skill_catalog.py --project {root}`
-for structural checks and its existing unit tests after code changes. These
+to check package structure, catalog membership in both directions and package evidence links. Run the unit tests after code changes. These
 checks do not prove instruction behavior or approve skill distribution.

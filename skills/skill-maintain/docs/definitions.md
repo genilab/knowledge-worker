@@ -24,7 +24,7 @@ validation evidence, and index entry align. Release presents the verified
 package for HITL approval before a skill is shared.
 
 Python is justified only for the inherited deterministic package-check utility,
-which checks format and required files and retains its existing unit tests.
+which checks metadata, required files, catalog membership and evidence links. Regression fixtures exercise malformed metadata and missing, stale or duplicate catalog entries.
 Creation and semantic requirement assessment remain instruction-based.
 
 ## Requirements

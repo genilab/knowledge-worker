@@ -4,8 +4,7 @@ Apply the [TeamK writing guide](skills/document-maintain/docs/writing-style.md) 
 
 Knowledge-worker is a human-governed, agent-based knowledge manager. Its
 knowledge base is structured as one folder per topic under
-`knowledge/`: `knowledge/{topic}/`. The project index shows the current
-controls and initialization state.
+`knowledge/`: `knowledge/{topic}/`. The [master index](INDEX.md) lists knowledge reports and topics.
 
 The [project definitions](assets/docs/definitions.md) are authoritative for intention, purpose, configuration and the operating model. Use the [requirements](assets/docs/requirements.md) for acceptance criteria and the [validation record](assets/docs/validation.md) for evidence and human decisions. Resolve all project paths relative to this file's directory. A clone can be initialized for a different target; its copied project identity, repository and validation evidence describe the source until adapted, not the new target.
 
@@ -17,8 +16,8 @@ The knowledge cycle describes the intended use of the knowledge base:
 
 1. **Create a topic** — Establish a scoped topic with `info.md` and a `source/` subfolder, and add it to the master index.
 2. **Learn information** — Register each supplied document under the topic's `source/` with its original source, summary, description and an optional useful transcription; update the topic overview.
-3. **Search information** — Find and inspect relevant knowledge. The current `Show knowledge` action supports read-only topic inspection; broader search is pending.
-4. **Create reports** — Produce reports from knowledge. This stage needs a defined workflow and skill before it can be offered as an implemented action.
+3. **Search information** — Inspect topics or search registered records for a question and return attributed findings.
+4. **Create reports** — Use registered evidence to create a cited report and register it in the master index for human review.
 
 Actions may be requested independently when their preconditions hold. Only
 explicit requests mutate knowledge, and humans retain decisions
@@ -40,8 +39,9 @@ This table is the authoritative mapping of cycles, subcycles, actions, workflows
 | Intention and requirements | Prior-version incorporation | Study supplied skills | Inventory → extract roles, inputs, outputs, decisions and safeguards → map reusable patterns → define knowledge workflows and skill packages → present for human review | [document-maintain](skills/document-maintain/SKILL.md), [skill-maintain](skills/skill-maintain/SKILL.md), [agent-maintain](skills/agent-maintain/SKILL.md) |
 | Knowledge operations | Create a topic | Create topic {name} | Resolve schema → preflight ID, scope and index → create topic info.md and source/ → add index entry → check preservation and report. | [topic-create](skills/topic-create/SKILL.md) |
 | Knowledge operations | Learn information | Learn info about {topic} | For each document: preflight topic and source → create document info under source/ → decide transcription → update topic summary and list → check consistency and report. | [info-learn](skills/info-learn/SKILL.md) |
-| Knowledge operations | Search information | Show knowledge [ALL or topic] | Inspect topics → show source-backed information and report gaps. Broader search workflow pending. | [knowledge-show](skills/knowledge-show/SKILL.md) |
-| Knowledge operations | Create reports | Create reports (planned) | Create a knowledge report and register it in the master index's Knowledge reports table; workflow and owning skill pending. | Not yet defined. |
+| Knowledge operations | Search information | Show knowledge [ALL or topic] | Inspect topics → show source-backed information and report gaps. | [knowledge-show](skills/knowledge-show/SKILL.md) |
+| Knowledge operations | Search information | Search knowledge {query} [in {topic}] | Search indexed records → inspect evidence → return citations and coverage gaps. | [knowledge-search](skills/knowledge-search/SKILL.md) |
+| Knowledge operations | Create reports | Create report {purpose} [from {topics}] | Inspect registered evidence → write a cited report → register it in Knowledge reports → verify and return for review. | [report-create](skills/report-create/SKILL.md) |
 | Implementation | Bounded component | Request approved plan step | Implement → test → assess → human review | Select from the [skills index](skills/INDEX.md) for that component. |
 | Validation | Basic project check | Validate project | Check structure, definitions schema, controls, dispatcher routes and index freshness → record findings in the canonical validation sequence → review results | [project-maintain](skills/project-maintain/SKILL.md), [project-verify](skills/project-verify/SKILL.md) for report format |
 | Documentation | Project documentation | Maintain documentation | Maintain the four-field project header and cycle overview → reconcile routes and applicable artifacts; README work only when applicable or directly requested | [document-maintain](skills/document-maintain/SKILL.md), [agent-maintain](skills/agent-maintain/SKILL.md); [readme-maintain](skills/readme-maintain/SKILL.md) and [infographics-maintain](skills/infographics-maintain/SKILL.md) when applicable |
@@ -63,8 +63,8 @@ schema in the `topic-create` skill package, and skill instructions in their
 packages. The master index contains a Knowledge reports table for reports
 created from knowledge, followed by a Knowledge topics table. Project control
 documents are linked above, not listed as knowledge reports. Topic creation
-preserves the reports table; a future report-creation workflow must add its
-report entry while preserving the topic table and other content. Do not create
+preserves the reports table. Report creation adds its entry while preserving
+the topic table and other content. Do not create
 a topic index under `knowledge/`.
 A README requires an applicable project release profile or a direct request;
 create a nested README only when the user explicitly requests one.

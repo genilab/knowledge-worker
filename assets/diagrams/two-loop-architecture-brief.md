@@ -14,11 +14,10 @@ Two bidirectional arrows connect the panels: stewardship governs creation, and
 knowledge needs and outcomes inform system improvement. The central statements
 describe each loop's intended outcome.
 
-The visual uses pale blue panels, navy outlines and arrows, teal and orange
-accents, and illustrated icons. The revised PNG retains the panels, labels,
-arrows, and internal captions while removing the overall title and bottom footer.
-The original PNG remains alongside it. The diagram expresses the intended
-architecture; it does not independently establish implemented capabilities.
+The earlier visual used pale blue panels, navy outlines and arrows, teal and orange
+accents, and illustrated icons. Its revision retained the panels, labels,
+arrows and internal captions and removed the overall title and bottom footer.
+This historical brief documents that revision.
 
 Revision used the built-in image generation tool with this prompt: “Remove only
 the overall top title and the entire bottom footer strip with its text. Tighten

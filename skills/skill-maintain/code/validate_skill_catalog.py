@@ -5,7 +5,8 @@ from __future__ import annotations
 
 import argparse
 import re
-from pathlib import Path
+from collections import Counter
+from pathlib import Path, PurePosixPath
 
 
 REQUIRED_FILES = ("SKILL.md", "docs/definitions.md", "docs/validation.md")
@@ -20,6 +21,21 @@ def active_packages(project: Path) -> list[Path]:
             if p.is_dir() and not p.name.startswith(".")
             and p.name not in {"core", "local", "legacy", "__pycache__"}]
 
+
+def has_description(header: str) -> bool:
+    """Recognize the package's text description, including folded YAML lines."""
+    match = re.search(r"^description:[ \t]*(.*)$", header, re.M)
+    if not match:
+        return False
+    value = match[1].strip()
+    if re.fullmatch(r"[|>][+-]?(?:\s+#.*)?", value) or not value:
+        for line in header[match.end():].splitlines():
+            if not line.strip():
+                continue
+            return line.startswith(" ") and bool(line.strip())
+        return False
+    empty = re.fullmatch(r"""(?:"\s*"|'\s*'|null|~)(?:\s+#.*)?""", value, re.I)
+    return not value.startswith("#") and not empty
 
 
 def validate_package(package: Path, project: Path) -> list[str]:
@@ -38,19 +54,20 @@ def validate_package(package: Path, project: Path) -> list[str]:
             front_matter_source = ""
         else:
             front_matter_source = front_matter.group(1)
-        if not re.search(rf"^name: {re.escape(package.name)}$", source, re.M):
+        if not re.search(rf"^name: {re.escape(package.name)}$", front_matter_source, re.M):
             errors.append(f"{label}: front matter name does not match directory")
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", package.name):
             errors.append(f"{label}: package name must use lowercase hyphen-case")
-        if not re.search(r"^description: .+", source, re.M):
+        if not has_description(front_matter_source):
             errors.append(f"{label}: missing front matter description")
         front_matter_fields = re.findall(r"^([A-Za-z][A-Za-z0-9_-]*):", front_matter_source, re.M)
-        if set(front_matter_fields) != {"name", "description"}:
+        if sorted(front_matter_fields) != ["description", "name"]:
             errors.append(
-                f"{label}: front matter must contain only name and description"
+                f"{label}: front matter must contain only name and description, once each"
             )
-        if not re.search(r"^# .+", source, re.M):
-            errors.append(f"{label}: missing H1 instruction title")
+        body = source[front_matter.end():] if front_matter else source
+        if not re.match(r"^#[ \t]+\S", body.lstrip()):
+            errors.append(f"{label}: body must begin with an H1 instruction title")
 
     definitions = package / "docs" / "definitions.md"
     if definitions.is_file():
@@ -129,11 +146,65 @@ def validate_package(package: Path, project: Path) -> list[str]:
     return errors
 
 
+def validate_catalog(project: Path, packages: list[Path]) -> list[str]:
+    catalog = project / "skills" / "INDEX.md"
+    if not catalog.is_file():
+        return ["skills/INDEX.md: missing skills catalog"]
+
+    header = ["Skill", "Trigger", "Short description", "Requirement alignment"]
+    lines = catalog.read_text().splitlines()
+    rows = [
+        [cell.strip() for cell in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+        for line in lines
+    ]
+    if rows.count(header) != 1:
+        return ["skills/INDEX.md: expected one four-column skills table"]
+
+    errors: list[str] = []
+    start = rows.index(header) + 1
+    if start >= len(rows) or len(rows[start]) != 4 or not all(
+        re.fullmatch(r":?-{3,}:?", cell) for cell in rows[start]
+    ):
+        return ["skills/INDEX.md: missing four-column table delimiter"]
+
+    names: Counter[str] = Counter()
+    for cells in rows[start + 1:]:
+        if len(cells) == 1:
+            break
+        if len(cells) != 4:
+            errors.append("skills/INDEX.md: expected four cells in each skill row")
+            continue
+        link = re.fullmatch(r"\[([a-z0-9-]+)\]\(([^)]+)\)", cells[0].strip())
+        if not link:
+            errors.append("skills/INDEX.md: invalid skill link in the first column")
+            continue
+        name, target = link.groups()
+        names[name] += 1
+        if PurePosixPath(target) != PurePosixPath(name, "SKILL.md"):
+            errors.append(f"skills/INDEX.md: wrong entry point for {name}")
+
+        evidence = PurePosixPath(name, "docs", "validation.md")
+        links = re.findall(r"\[[^\]\n]+\]\(([^)]+)\)", cells[3])
+        if evidence not in map(PurePosixPath, links):
+            errors.append(f"skills/INDEX.md: missing package evidence link for {name}")
+
+    expected = {package.name for package in packages}
+    for name in sorted(expected - names.keys()):
+        errors.append(f"skills/INDEX.md: missing package {name}")
+    for name in sorted(names.keys() - expected):
+        errors.append(f"skills/INDEX.md: stale package {name}")
+    for name, count in names.items():
+        if count > 1:
+            errors.append(f"skills/INDEX.md: duplicate package {name}")
+    return errors
+
+
 def validate(project: Path) -> list[str]:
     errors: list[str] = []
     packages = active_packages(project)
     if not packages:
         return ["No active skill packages found"]
+    errors.extend(validate_catalog(project, packages))
     for package in packages:
         errors.extend(validate_package(package, project))
     return errors
