@@ -1,4 +1,4 @@
-"""Install the portable writing files into an initialized TeamK-family checkout."""
+"""Install the portable writing and layout files into an initialized TeamK-family checkout."""
 import argparse
 from pathlib import Path
 import shutil
@@ -7,12 +7,17 @@ ROOT = Path(__file__).resolve().parents[3]
 PACKAGE = Path("skills/document-maintain")
 FILES = [
     PACKAGE / "docs/writing-style.md",
+    PACKAGE / "docs/project-layout.md",
+    PACKAGE / "code/validate_layout.py",
+    PACKAGE / "code/tests/test_layout.py",
     PACKAGE / "code/validate_writing.py",
     PACKAGE / "code/inherit_writing.py",
     PACKAGE / "code/tests/test_writing.py",
     Path(".github/workflows/teamk-writing.yml"),
 ]
 ENTRY = "Apply the [TeamK writing guide](skills/document-maintain/docs/writing-style.md) to project-authored documentation, instructions and generated prose. Preserve supplied text and quotations. Record domain conventions in a separate project supplement. Run `python3 -B skills/document-maintain/code/validate_writing.py` during project validation and full verification."
+
+LAYOUT_ENTRY = "Follow the [TeamK project layout](skills/document-maintain/docs/project-layout.md) in this project and its descendants. Run `python3 -B skills/document-maintain/code/validate_layout.py` during project validation and verification."
 
 
 def install(target):
@@ -43,9 +48,10 @@ def install(target):
         if not dest.exists():
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / rel, dest)
-    if ENTRY not in original:
+    additions = [entry for entry in (ENTRY, LAYOUT_ENTRY) if entry not in original]
+    if additions:
         with agents.open("a", encoding="utf-8") as out:
-            out.write("\n" + ENTRY + "\n")
+            out.write("\n" + "\n\n".join(additions) + "\n")
 
 
 if __name__ == "__main__":

@@ -2,6 +2,8 @@
 
 Apply the [TeamK writing guide](skills/document-maintain/docs/writing-style.md) to project-authored documentation, instructions and generated prose. Preserve supplied text and quotations. Record domain conventions in a separate project supplement. Run `python3 -B skills/document-maintain/code/validate_writing.py` during project validation and full verification.
 
+Follow the [TeamK project layout](skills/document-maintain/docs/project-layout.md) in this project and its descendants. Run `python3 -B skills/document-maintain/code/validate_layout.py` during project validation and verification.
+
 Knowledge-worker is a human-governed, agent-based knowledge manager. Its
 knowledge base is structured as one folder per topic under
 `knowledge/`: `knowledge/{topic}/`. The [master index](INDEX.md) lists knowledge reports and topics.

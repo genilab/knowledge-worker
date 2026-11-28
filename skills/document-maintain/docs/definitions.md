@@ -20,3 +20,4 @@ Python is justified for reproducible guide integrity, discovery, phrase checks a
 - **Guidelines:** The instructions identify the skill's scope and expected result.
 - **Structure:** The package includes its instructions, definitions and validation record, with a working catalog entry.
 - **Operation:** Identify the owning project controls and specify where requirement and skill alignment evidence belongs.
+- **Operation:** Supply the portable layout rules, checker and regression tests to descendants. Python is justified for repeatable checks against the project tree and parent files.

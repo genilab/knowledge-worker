@@ -18,3 +18,4 @@
 - Operation [PASSED] -- The workflow identifies project controls, requirement evidence and skill-alignment routing; assessment is instruction-level.
 - Master-index scope [PASSED] -- Instructions exclude project controls from knowledge-report tables where that index structure is configured.
 - Code validation [PASSED] -- Writing tests exercise quoted text, fenced code, retained sources, guide drift, missing links and repeat installation.
+- Layout inheritance [PASSED] -- Project layout v1 passed in this root. Regression tests rejected misplaced controls, undocumented folders, nested packages, stale dispatcher routes and parent drift.

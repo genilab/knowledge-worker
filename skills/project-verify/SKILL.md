@@ -5,6 +5,8 @@ description: Assess a project end to end, maintain its concise verification dash
 
 # Verify All
 
+Run `python3 -B skills/document-maintain/code/validate_layout.py` and inspect domain-specific index coverage. Compare the portable files with the immediate parent using `--baseline PATH` during a cascade. Record the result in the project validation record.
+
 Run `python3 -B skills/document-maintain/code/validate_writing.py` from the project root. Record its revision, file and warning counts, and baseline or catalog failures in Latest Automated Validation. Review flagged prose in context.
 
 Use `Verify all` for the current project. Inspect the actual project structure,

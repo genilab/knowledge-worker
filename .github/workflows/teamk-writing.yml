@@ -1,5 +1,5 @@
-name: TeamK writing and catalog
-on: [pull_request, workflow_dispatch]
+name: TeamK project standards
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -7,5 +7,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 -B skills/document-maintain/code/validate_layout.py
       - run: python3 -B skills/document-maintain/code/validate_writing.py
-      - run: python3 -B -m unittest discover -s skills/document-maintain/code/tests
+      - name: Run skill tests
+        run: |
+          for suite in skills/*/code/tests; do
+            python3 -B -m unittest discover -s "$suite"
+          done
+      - name: Check project-specific indexes
+        if: hashFiles('skills/project-verify/code/validate_project.py') != ''
+        run: python3 -B skills/project-verify/code/validate_project.py

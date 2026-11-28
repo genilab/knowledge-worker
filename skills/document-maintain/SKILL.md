@@ -9,6 +9,8 @@ Use the [TeamK writing guide](docs/writing-style.md) for authored prose. The v1 
 
 Use for `Maintain documentation {project}`.
 
+Apply the [project layout](docs/project-layout.md) when creating or updating project documentation. Record additional domain folders in project definitions. Run the layout checker after changes to controls, folders or routes.
+
 ## Workflow
 
 1. Read the approved project configuration, intention, requirements,

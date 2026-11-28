@@ -78,3 +78,9 @@ repository is https://github.com/genilab/knowledge-worker; publication of local
 changes remains a separate authorized action.
 Prior-version skills were supplied as references. Their complete topic schema
 was absent from the archive.
+
+## Project folders
+
+This project inherits TeamK project layout v1 from TeamK. See the [layout guide](../../skills/document-maintain/docs/project-layout.md).
+
+- `knowledge/` Knowledge topics, their source records and derived reports.

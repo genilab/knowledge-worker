@@ -17,6 +17,8 @@ before changing a remote or publishing; never push to the inherited source
 remote merely because it is configured. Reassess copied validation statuses
 against the target rather than treating source evidence as target acceptance.
 
+For an existing child or a new extension, follow the [TeamK project layout](../document-maintain/docs/project-layout.md). Record the immediate parent and inherited layout version, declare domain folders and add a stable layout requirement. Install the portable files from the parent. Run the target layout checker with `--baseline PATH` pointing to that parent, then run local writing, catalog and domain checks. Repeat for each descendant. Record each project’s own results.
+
 ## Initialization workflow
 
 1. **Inspect.** Resolve target identity, existing files, baseline source and

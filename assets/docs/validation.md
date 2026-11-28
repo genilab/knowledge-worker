@@ -2,9 +2,15 @@
 
 ## Pending Actions
 
+- Review the revised layout requirement and its automated evidence.
+
 - Review the 14-package structure, revised definitions and 18-requirement assessment, then the skill alignment, dispatcher and public README. Include the TeamK writing rollout in that review.
 
 ## Latest Automated Validation
+
+2026-11-28. TeamK project layout v1, the writing check and the skill catalog passed. Portable files match TeamK. All 19 tests passed. The writing check scanned 57 Markdown files with zero warnings and zero baseline errors. All 98 relative Markdown file links checked resolved. The knowledge index matches the empty topic inventory.
+
+Earlier evidence for other requirements follows.
 
 **2026-11-28. Local project verification passed.** The register has 18 passing requirements. The catalog has 14 passing package assessments. Human review of the revised elements is pending.
 
@@ -18,11 +24,11 @@ Two relocated Library Field Notes targets exercised initialization and target-sp
 
 | Element | Evidence / attention required | Automated Validation | Human Validation |
 | --- | --- | --- | --- |
-| Folder structure | The three project controls and 14 flat packages are present. The earlier folder approval covered 12 packages. Review the added search and report packages. | PASS | PENDING |
-| Project definitions and requirements | Verified the four ordered YAML fields, package list, public profile and configured origin. The earlier approval preceded the workflow and writing-standard updates. | PASS | PENDING |
-| Requirement alignment | [Requirements register](requirements.md). 18 PASS, 0 FAILED, 0 PENDING, 0 N/A. The earlier human confirmation covered 17 requirements with 10 outstanding automated checks. Review the revised evidence. | PASS | PENDING |
+| Folder structure | TeamK project layout v1 passed for the project controls, domain folders and 14 flat skill packages. | PASS | PENDING |
+| Project definitions and requirements | The four-field project header, folder declarations and layout requirement R20 passed the local checks. | PASS | PENDING |
+| Requirement alignment | [Requirements register](requirements.md). 19 PASS, 0 FAILED, 0 PENDING, 0 N/A. | PASS | PENDING |
 | Skill alignment | [Skills index](../../skills/INDEX.md). 14 PASS, 0 FAILED, 0 PENDING, 0 N/A against package criteria. The earlier approval covered the 12-package catalog. | PASS | PENDING |
 | Master index (INDEX.md) | Both empty tables match the baseline inventory. The populated fixture verified independent topic and report registration. The previously approved root index is unchanged. | PASS | PASS |
-| AGENTS.md | All knowledge actions resolve to their packages. The current dispatcher and writing-guide instructions await review. | PASS | PENDING |
+| AGENTS.md | The dispatcher routes to cataloged skills. The entry point links the project controls, layout standard and writing guide. | PASS | PENDING |
 | README.md | The definition matches the public repository description. The skill count, five knowledge actions, license and embedded image match the working revision. The earlier approval covered the previous README. | PASS | PENDING |
 | Infographics | The previously approved [three-panel image](../diagrams/knowledge-worker-two-loop-architecture-v2.png) is unchanged. Visual inspection confirmed the four-stage cycle, human review and legible panel headings. | PASS | PASS |

@@ -13,3 +13,4 @@
 - Guidelines [PASSED] -- Verification separates automated evidence, human decisions and release.
 - Structure [PASSED] -- Required files and one catalog entry exist.
 - Operation [PASSED] -- Instructions specify alignment rollups, index freshness and the human review sequence; assessment is static.
+- Layout verification [PASSED] -- The project ran the portable layout checker and the index audit. The project validation record reports the results and outstanding human review.
