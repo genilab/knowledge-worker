@@ -32,26 +32,50 @@ Knowledge-worker is designed to help people and agents:
 
 ## Getting started
 
-The included Python skill-package validator supports Python **3.12 and 3.15**;
-the knowledge workflows themselves are agent instructions and do not require a
-Python runtime.
-
-To start, clone the repository into a folder of your choice. The clone provides a local project for your topics and material:
+Clone the repository into a folder for your research portfolio.
 
 ```sh
-git clone https://github.com/genilab/knowledge-worker.git /path/to/your-knowledge-base
-cd /path/to/your-knowledge-base
+git clone https://github.com/genilab/knowledge-worker.git my-research-portfolio
+cd my-research-portfolio
 ```
 
-Open the clone with an agent that can read [AGENTS.md](AGENTS.md), then request `Initialize project` to adapt the baseline to your project. The inherited Git remote points to the source repository; configure your own destination before publishing your project.
+Open the folder with an AI coding agent that can read [AGENTS.md](AGENTS.md) and edit local files. Ask it to `Initialize project`. Tell the agent what you study, which questions you want to answer, and what material you already have. Together you’ll decide how to organize your areas of interest. You can revise the agent’s proposed topics before choosing where to begin.
 
-Alternatively, download and extract the latest release archive:
+When you’re ready, ask the agent to `Create topic {name}`. Then attach a document, paste text, or share a source link and ask it to `Learn info about {topic}`. Review the summary together and check that it points back to the original source.
+
+### Saving your copy
+
+Saving a copy on GitHub is optional and gives you a backup of your committed work. Create an empty repository on GitHub, or use the GitHub CLI command below. Choose `--private` to limit access or `--public` to share your research. Replace `YOUR-ACCOUNT` with your GitHub username.
 
 ```sh
-curl -L -o knowledge-worker_latest.zip https://github.com/genilab/knowledge-worker/releases/latest/download/knowledge-worker_latest.zip
-unzip knowledge-worker_latest.zip -d /path/to/your-knowledge-base
-cd /path/to/your-knowledge-base
+gh repo create YOUR-ACCOUNT/my-research-portfolio --private
 ```
+
+From your portfolio folder, connect your repository once. The `portfolio` remote is your destination for saving work. The original `origin` remote remains available for skill updates.
+
+```sh
+git remote add portfolio https://github.com/YOUR-ACCOUNT/my-research-portfolio.git
+git remote -v
+```
+
+To save changes, list the files and stage the ones you want to share. Replace `PATH-TO-FILE` with a file from the status output and repeat the add command for each file.
+
+```sh
+git status --short
+git add -- "PATH-TO-FILE"
+git diff --cached
+```
+
+After reviewing the staged changes, commit and push. If your work is already committed, just run the push command.
+
+```sh
+git commit -m "Save research portfolio"
+git push -u portfolio HEAD
+```
+
+### Keeping it up to date
+
+Ask the agent to `Refresh project skills` to review updates from Knowledge-worker and choose which to apply. Your topics, documents, and reports stay in place.
 
 ## Available actions
 

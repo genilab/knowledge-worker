@@ -1,4 +1,4 @@
-"""Install the portable writing and layout files into an initialized TeamK-family checkout."""
+"""Install the portable writing and layout files into an initialized project checkout."""
 import argparse
 from pathlib import Path
 import shutil
@@ -13,11 +13,11 @@ FILES = [
     PACKAGE / "code/validate_writing.py",
     PACKAGE / "code/inherit_writing.py",
     PACKAGE / "code/tests/test_writing.py",
-    Path(".github/workflows/teamk-writing.yml"),
+    Path(".github/workflows/project-standards.yml"),
 ]
-ENTRY = "Apply the [TeamK writing guide](skills/document-maintain/docs/writing-style.md) to project-authored documentation, instructions and generated prose. Preserve supplied text and quotations. Record domain conventions in a separate project supplement. Run `python3 -B skills/document-maintain/code/validate_writing.py` during project validation and full verification."
+ENTRY = "Apply the [writing guide](skills/document-maintain/docs/writing-style.md) to project-authored prose. Preserve supplied text and quotations. Run `python3 -B skills/document-maintain/code/validate_writing.py` during validation and verification."
 
-LAYOUT_ENTRY = "Follow the [TeamK project layout](skills/document-maintain/docs/project-layout.md) in this project and its descendants. Run `python3 -B skills/document-maintain/code/validate_layout.py` during project validation and verification."
+LAYOUT_ENTRY = "Follow the [project layout](skills/document-maintain/docs/project-layout.md). Run `python3 -B skills/document-maintain/code/validate_layout.py` from the project root during validation and verification."
 
 
 def install(target):
@@ -29,7 +29,7 @@ def install(target):
     for filename, marker in [
         ("docs/definitions.md", "Python is justified"),
         ("docs/validation.md", "- Code validation [PASSED]"),
-        ("SKILL.md", "[TeamK writing guide](docs/writing-style.md)"),
+        ("SKILL.md", "](docs/writing-style.md)"),
     ]:
         control = target / PACKAGE / filename
         if not control.is_file() or marker not in control.read_text(encoding="utf-8"):

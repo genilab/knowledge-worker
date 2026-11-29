@@ -45,7 +45,7 @@ separate validation skill or restart its build workflow from verification.
    record, documentation, project index, and release package evidence.
 2. Confirm that the destination is configured and that release contents align
    with the approved project state and release profile.
-3. Read the configured project QA report in assets/docs/ produced by project-verify and confirm
+3. Read the configured project QA report in assets/core/ produced by project-verify and confirm
    its assessed baseline matches the proposed release, with all required checks
    passed and required human review recorded. If missing/stale, invoke
    project-verify before continuing; a basic maintenance pass is insufficient.

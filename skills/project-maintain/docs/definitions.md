@@ -19,3 +19,4 @@ requests do not rewrite implementation. Comprehensive review uses project-verify
 - **Structure:** The package includes its instructions, definitions and validation record, with a working catalog entry.
 - **Operation:** Describe target inspection, source-only package handling, baseline selection and the reviewed implementation plan.
 - **Operation:** Confirm the target release profile and apply the public versus private/local README decision without silently deleting existing files.
+- **Operation:** Guide optional saving to the user’s repository and refresh selected reusable skills from their recorded source while preserving research and local customizations.

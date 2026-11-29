@@ -10,4 +10,4 @@
 - Format [PASSED] -- Frontmatter, heading and ordered definition criteria pass structural checks.
 - Guidelines [PASSED] -- Instructions define entry-point scope, routing and preservation boundaries.
 - Structure [PASSED] -- Required package files and one catalog entry are present.
-- Operation [PASSED] -- The instructions specify cycle, dispatcher, relative-link and review checks; current routes were inspected statically.
+- Operation [PASSED] -- The instructions specify cycle, dispatcher, relative-link and review checks; the configured identity and local skill routes were checked.

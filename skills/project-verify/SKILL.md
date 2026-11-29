@@ -5,7 +5,7 @@ description: Assess a project end to end, maintain its concise verification dash
 
 # Verify All
 
-Run `python3 -B skills/document-maintain/code/validate_layout.py` and inspect domain-specific index coverage. Compare the portable files with the immediate parent using `--baseline PATH` during a cascade. Record the result in the project validation record.
+Run `python3 -B skills/document-maintain/code/validate_layout.py` and inspect domain-specific index coverage. Verify the configured identity in AGENTS.md and all three project control titles. Check that requirements and validation evidence apply to this checkout, then review other authored documentation, skill templates, generated guide links and CI for copied project names or dependencies on another checkout. When replacing a reference-project identity, search the working tree’s maintained text and filenames for that name, including installer output and CI. Preserve external references in source material. Record the result in the project validation record.
 
 Run `python3 -B skills/document-maintain/code/validate_writing.py` from the project root. Record its revision, file and warning counts, and baseline or catalog failures in Latest Automated Validation. Review flagged prose in context.
 
@@ -20,7 +20,7 @@ confirmations unless their content or dependencies have changed.
    tests when applicable to the configured project. Record actual evidence and failures. Do not claim semantic or behavioral
    verification from file presence. Flag inaccessible and unrun checks as unknown.
    At the definitions-and-requirements review, parse the opening YAML mapping
-   in assets/docs/definitions.md. Check for exactly one of each approved key
+   in assets/core/definitions.md. Check for exactly one of each approved key
    in the order defined by document-maintain. Report extra, missing, repeated
    or malformed fields as FAILED. Check the project identity, source-only skill
    list against the packages, release profile and configured GitHub destination.
@@ -47,7 +47,7 @@ confirmations unless their content or dependencies have changed.
    Check the dispatcher columns and each route
    against the catalog and actual implementing skills. Record discrepancies as findings.
    Reconcile requirements with current configuration before scoring them. Check identifiers for omissions or duplication. Flag obsolete assumptions, changed criteria and missing Operations coverage. During assessment, report proposed requirement changes for review. For an authorized revision, preserve identifiers, append new criteria and refresh affected evidence and human statuses.
-   Check each requirement in assets/docs/requirements.md. Maintain its stable ID,
+   Check each requirement in assets/core/requirements.md. Maintain its stable ID,
    acceptance check, status and evidence there. Use PENDING for unexercised
    behavior and N/A with a reason for inapplicable requirements.
    In validation.md, write one Requirement alignment row linking to the register.
@@ -62,7 +62,7 @@ confirmations unless their content or dependencies have changed.
    requested README or infographic when applicable. Mark missing evidence and
    user decisions clearly.
    Never assume a cloned target is complete or discard project customization.
-5. Update `assets/docs/validation.md` with these sections in order: Pending Actions, Latest Automated
+5. Update `assets/core/validation.md` with these sections in order: Pending Actions, Latest Automated
    Validation, Validation Status. After an automated run, replace the latest
    summary with its date, scope, outcome, supporting checks and unresolved
    findings. For a partial run, name the scope. Keep the existing summary during
@@ -91,5 +91,4 @@ confirmations unless their content or dependencies have changed.
    step by step; recheck affected evidence before continuing. Do not invent human
    approval. Keep results and pending actions visible if access is unavailable.
 7. Update the owning project's index status using evidence, without silently
-   changing implementation or authorizing release. When available, use an
-   owning-project dashboard skill for portfolio updates.
+   changing implementation or authorizing release. Keep evidence in the owning project.

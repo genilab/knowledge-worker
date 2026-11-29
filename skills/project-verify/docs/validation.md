@@ -13,4 +13,4 @@
 - Guidelines [PASSED] -- Verification separates automated evidence, human decisions and release.
 - Structure [PASSED] -- Required files and one catalog entry exist.
 - Operation [PASSED] -- Instructions specify alignment rollups, index freshness and the human review sequence; assessment is static.
-- Layout verification [PASSED] -- The project ran the portable layout checker and the index audit. The project validation record reports the results and outstanding human review.
+- Layout verification [PASSED] -- The bundled layout checker validates the target header and local ownership of controls. The verification workflow also inspects operating documents and generated instructions for copied project references. The project validation record reports the results and outstanding human review.

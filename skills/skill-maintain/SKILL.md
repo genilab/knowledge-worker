@@ -29,6 +29,7 @@ separate validation skill or restart its build workflow from verification.
 3. **Implement.** Create or revise the package. Default to an instruction-only
    skill. Add Python only after documenting its deterministic benefit,
    maintenance cost, and unit-test approach.
+   Derive generated headings, instructions, filenames and CI labels from the target’s configuration or use project-neutral wording. Bundle the guides and checks required to run the skill.
    Give the frontmatter description a concrete task trigger and capability.
    Define the expected result and boundary relative to neighboring skills so
    the catalog can distinguish when to select this skill.
@@ -119,7 +120,7 @@ skills/{skill-name}/
 - Check instructions, definitions, validation evidence and supporting files for
   hard-coded home/workstation paths, personal accounts and unrelated projects.
   Require relative paths or configured roots; distinguish intentional project
-  configuration from reusable instructions. Instructions must not depend on a fixed controller name.
+  configuration from reusable instructions. Check generated output and installer templates for copied reference-project names.
 - Treat an unimplemented, unsupported, or failed requirement as `FAILED`.
 - Treat missing evidence for an applicable package criterion as `PENDING`.
 - Use this record format for every finding:

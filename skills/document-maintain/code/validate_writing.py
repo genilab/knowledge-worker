@@ -1,4 +1,4 @@
-"""Run the project catalog and TeamK writing checks from any checkout."""
+"""Run the project catalog and writing checks from any checkout."""
 import hashlib
 import os
 from pathlib import Path
@@ -8,7 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 GUIDE = Path("skills/document-maintain/docs/writing-style.md")
-REVISION = "Reviewer 25646e6 / TeamK writing standard v1"
+REVISION = "Project writing standard v1"
 DIGEST = "9d18ae78d45d29218b5bdde7ead3281ab250236541a78d6154266758c0f1e85f"
 SKIP = {".git", ".venv", "node_modules", "legacy", "__pycache__"}
 RULES = {

@@ -13,4 +13,5 @@
 - Structure [PASSED] -- Required files and one catalog entry exist.
 - Operation [PASSED] -- Clone adaptation and baseline checks are specified in the instructions; this is a static package assessment.
 - README applicability [PASSED] -- Initialization confirms the target profile, plans a README for public targets, marks an absent unrequested private/local README N/A and preserves existing files unless removal is requested.
-- Descendant layout [PASSED] -- The initialization workflow names the immediate parent, layout version, local requirement, domain folders and comparison command. The cascade used these checks in the project workspace.
+- Standalone initialization [PASSED] -- The workflow resolves identity, standards, installers and checks from the target checkout.
+- Portfolio maintenance [PASSED] -- Instruction review confirmed separate source and destination handling, package-level revision comparison, customization review and scoped validation for selected updates.

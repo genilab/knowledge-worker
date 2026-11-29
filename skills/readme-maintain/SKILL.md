@@ -32,7 +32,7 @@ separate validation skill or restart its build workflow from verification.
    Never infer a Python support version or license from a badge.
 4. Draft or revise the README using the required format below. Use the target's
    own purpose, cycle, setup, actual actions and evidence; do not copy the
-   reference project's identity or unsupported capabilities.
+   reference project's identity or unsupported capabilities. Derive action names from the local dispatcher and verify required setup paths in this checkout.
    Select an available infographic capability from the project skills index
    when maintaining the overview. Follow its applicable template; otherwise
    use inputs/instructions on the left, the project cycle in the middle and
@@ -64,9 +64,9 @@ separate validation skill or restart its build workflow from verification.
 5. **Overview** — describe the project's intention and purpose, then introduce
    its ordered operating cycle as centered stages and arrows. Include **Why do
    we need this?** with concise benefits and features as bullets.
-6. **Getting started** — provide usable target-specific setup, including cloning
-   and release archives when applicable and verified. Explain how to start and
-   handle the inherited source remote when relevant.
+6. **Getting started** — lead with a clone command using the actual source URL and a concrete target folder, followed by `cd` into that folder. Identify the kind of agent to open and the initialization request. Describe what the person brings, what the agent proposes, and how they choose a first topic or task together. Use the target’s actual first action for supplying material.
+   - **Saving your copy** — describe optional private or public GitHub hosting. Show the shell commands to create or connect the reader’s repository, inspect the remotes, stage selected files, review the diff, commit and push to their own destination. Explain placeholders and distinguish one-time setup from later saves. Preserve access to the original source.
+   - **Keeping it up to date** — use one or two sentences naming the supported update request and what it refreshes or preserves. Take the request from the target dispatcher. If there is no documented update procedure, say so briefly.
 7. **Available actions** — list actual user-invoked actions and their results;
    distinguish agent requests from shell commands. Do not present planned or
    blocked capabilities as working. Include examples only when requested and
@@ -123,7 +123,7 @@ detailed findings in project validation records.
 3. Check the required order: centered title and catchphrase, infographic,
    centered banners, overview with centered cycle and Why do we need this?
    benefits, getting started, and available actions. Do not require a folder
-   structure or separate limitations section.
+   structure or separate limitations section. Verify that the clone and cd paths agree, initialization describes the human’s decisions, saving is optional, and the update instructions resolve to an implemented workflow. Check that the saving subsection includes runnable Git commands with a personal push destination and that the update summary fits in one or two sentences.
 4. Check the applicable banner order: Agent Skills, Python version, skill count,
    license. Verify each value and its scope against target evidence; unconfirmed
    values must not be presented as fact.

@@ -13,4 +13,4 @@ Create, revise or assess AGENTS.md using the target's controls, existing convent
 - **Format:** SKILL.md names the package and describes when to use it.
 - **Guidelines:** The instructions identify the skill's scope and expected result.
 - **Structure:** The package includes its instructions, definitions and validation record, with a working catalog entry.
-- **Operation:** Describe how to maintain Operations and resolve action routes against the catalog.
+- **Operation:** Derive the entry point from the local identity and resolve its Operations routes against the installed catalog.

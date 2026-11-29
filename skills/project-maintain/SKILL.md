@@ -1,11 +1,11 @@
 ---
 name: project-maintain
-description: Initialize a project from its existing or cloned folder through an interactive intention, requirements and implementation-planning process; validate its baseline without overwriting existing work.
+description: Initialize a project from its existing or cloned folder through collaborative planning, validate its baseline, or refresh reusable project skills from their recorded source.
 ---
 
 # Initialize Project
 
-During baseline installation, retain the reusable document-maintain package. After the target has its skill baseline and its own AGENTS.md, run `python3 -B skills/document-maintain/code/inherit_writing.py TARGET` from the approved source checkout. A clone that already contains the approved baseline can run this command against itself with `.` as the target. The installer transfers the versioned writing files and pull-request check, and adds the target-relative guide link. Review any reported file conflict before merging. Record the writing baseline version and upstream revision in the target requirements. Keep project supplements separate. Run `python3 -B skills/document-maintain/code/validate_writing.py` from the target during initialization and every Validate project action. Record the counts and findings in Latest Automated Validation.
+Run initialization from the target root. Use its bundled document-maintain package and local guides. Once the target has its own AGENTS.md, run `python3 -B skills/document-maintain/code/inherit_writing.py .` to reconcile the guide links. Preserve target customizations and resolve installation conflicts before merging. Run the writing and layout checks locally during initialization and validation.
 
 Use `Initialize project [name]` in the intended project folder. A cloned
 baseline is a supported starting point; do not offer or require a separate
@@ -17,23 +17,24 @@ before changing a remote or publishing; never push to the inherited source
 remote merely because it is configured. Reassess copied validation statuses
 against the target rather than treating source evidence as target acceptance.
 
-For an existing child or a new extension, follow the [TeamK project layout](../document-maintain/docs/project-layout.md). Record the immediate parent and inherited layout version, declare domain folders and add a stable layout requirement. Install the portable files from the parent. Run the target layout checker with `--baseline PATH` pointing to that parent, then run local writing, catalog and domain checks. Repeat for each descendant. Record each project’s own results.
+Apply the [project layout](../document-maintain/docs/project-layout.md). Declare the layout version and domain folders in the target definitions. Adapt the titles and contents of all three project controls, AGENTS.md, guide labels, templates and action routes to the confirmed identity and installed skills. Derive requirements from the target purpose and record its own verification results. Record the local validation results in the target’s own evidence.
 
 ## Initialization workflow
 
 1. **Inspect.** Resolve target identity, existing files, baseline source and
    destination. Preserve existing work and Git history; distinguish the source
    and destination repositories. Ask for missing identity or release profile
-   rather than guessing. A copied controller is not yet an initialized target.
+   rather than guessing. Confirm the target even when the clone includes a complete dispatcher.
    For both existing folders and clones, identify the baseline source and capture
    its configured `source_only_skills` and source identity before target definitions
    can replace copied configuration. If unavailable, report the gap and obtain
    the source configuration or human clarification; do not assume the list is empty.
-2. **Define intention interactively.** Discuss what the project does, its
+   For a clone, record the confirmed skill-source URL and starting commit in the body of the target definitions. Keep this provenance when the user configures a personal repository.
+2. **Define intention interactively.** Invite the user to describe their areas of interest, questions, and available material. Suggest an initial topic scope for them to refine. Offer topic creation and document registration as subsequent requests once they choose a starting point. Discuss what the project does, its
    intention and purpose, inputs/results, operating principles, main cycle and
    sub-cycles, operations, actions and skills. Include local/private/public
    release and repository configuration. Record the discussion in
-   `assets/docs/definitions.md`: the four-field project header specified by `document-maintain`, followed by
+   `assets/core/definitions.md`: the four-field project header specified by `document-maintain`, followed by
    intention, purpose and a brief overview of the cycle and the activities it covers.
    Use `agent-maintain` to establish the dispatcher in the target's AGENTS.md from the target's agreed actions and available skills.
    Present for HITL review.
@@ -47,7 +48,7 @@ For an existing child or a new extension, follow the [TeamK project layout](../d
 3. **Derive requirements.** After the human confirms the definitions, work
    interactively from them to identify project structure, capabilities, cycles,
    constraints and acceptance checks. Record a concise Requirements / How to
-   check / Status table in `assets/docs/requirements.md`. Keep individual checks and evidence in that register and use one Requirement alignment item in the validation dashboard. Assign stable requirement identifiers. Use PASS, FAILED, PENDING or N/A with an applicability reason. Do not infer a pass without evidence. Present for review.
+   check / Status table in `assets/core/requirements.md`. Keep individual checks and evidence in that register and use one Requirement alignment item in the validation dashboard. Assign stable requirement identifiers. Use PASS, FAILED, PENDING or N/A with an applicability reason. Do not infer a pass without evidence. Present for review.
 4. **Propose a plan.** After requirements are confirmed, present a sequence of
    bounded components, dependencies, implementation steps, tests/validation,
    documentation and verification. Ask the human to review the plan before
@@ -65,27 +66,35 @@ For an existing child or a new extension, follow the [TeamK project layout](../d
    source-only packages. Record the decision and any retained exception in target
    validation; reconcile the index and mappings. Never delete from the source.
    Retain the approved reusable skills and their supporting files directly under
-   `skills/`. When adapting a clone, do not copy source private data or controller
-   portfolio. For either starting point preserve target modifications; inspect and resolve collisions.
+   `skills/`. Preserve the privacy of source data when adapting a clone. For either starting point preserve target modifications; inspect and resolve collisions.
    Update target identity, navigation and release configuration. Preserve source provenance in the baseline evidence. Reconcile
    `skills/INDEX.md` through `skill-index`. A source revision or manifest may
    support later synchronization; do not overwrite customized skills silently.
-6. **Validate the baseline.** Check the current configuration against the requirements. Flag obsolete assumptions and missing criteria for the definitions header, AGENTS.md Operations, dispatcher ownership and portfolio paths when applicable. Check actual folder/file placement, the three
+6. **Validate the baseline.** Check the current configuration against the requirements. Flag obsolete assumptions and missing criteria for the definitions header, AGENTS.md Operations, dispatcher ownership and local dependencies. Check actual folder/file placement, the three
    project documents, flat skill inventory, links and the configured cycle/action/
    workflow/skill map in AGENTS.md against the format and routing checks in `agent-maintain`. Run the index-freshness step in
    [project-verify](../project-verify/SKILL.md) for every project index. For the skills index, compare active packages with their alignment cells and evidence links. Record the catalog findings in the single Skill alignment item. Replace the Latest Automated Validation section with the date, baseline scope, results and outstanding findings. Keep review items in the status table and pending actions in
-   `assets/docs/validation.md`, preserving the canonical section and review-row
+   `assets/core/validation.md`, preserving the canonical section and review-row
    order specified by project-verify even for partial runs. Consolidate findings
    into those rows and actionable pending items; do not add ad hoc review rows.
    Report missing evidence honestly. A basic pass
    does not substitute for Verify all or human approval.
 7. **Present the result.** Show the definition, requirements, plan and baseline
-   findings. The human decides whether to advance. If the owning project has an
-   available portfolio-management skill, invoke it to update its own dashboard;
-   a different target does not require that dashboard capability.
+   findings. The human decides whether to advance.
 
 `Validate project` runs step 6 as an assessment without changing implementation.
 `Verify all` routes to `project-verify` for the comprehensive review.
+
+## Saving a portfolio
+
+A GitHub copy is optional. When the user requests one, confirm their repository URL and intended visibility. Inspect existing remotes and preserve the original skill source. For the fresh clone in Getting started, keep the original source as `origin` and add the user’s repository as `portfolio`. Reuse equivalent remotes and resolve naming or destination conflicts with the user. Update the target release configuration to reflect their choice. Before a requested push, show the files and destination and confirm the intended content.
+
+## Refresh project skills
+
+1. Read the skill-source URL and last applied revision from the target definitions or its initialization evidence. For an older clone, recover them from verified Git history and remotes. Resolve ambiguous provenance with the user. A personal publishing remote can differ from the original source.
+2. Fetch the source’s default branch or requested release into a temporary checkout and pin the commit being reviewed. Compare reusable skill packages at each package’s last applied revision (initially the clone’s starting commit), the fetched revision and the current target, including uncommitted edits. Identify upstream additions, changes and removals separately from target-only packages and customizations.
+3. Show the relevant changes and dependencies. Let the user select the packages to refresh. Preserve local edits and present overlapping changes or proposed removals for a decision. If a skill expects a different core layout or other changes outside the skill package, explain the dependency before applying it.
+4. Apply the selected changes to the target packages and reconcile only their catalog entries and dispatcher routes. Keep the knowledge records, reports, master index and publishing remotes intact. Validate the result with the target’s layout, writing and catalog checks and affected package tests. Record the applied source revision per refreshed package in the target definitions so skipped or failed updates remain eligible on the next refresh. Report applied, skipped and conflicting packages. A repeat with no new changes needs no writes.
 
 ## Post-initialization plan
 

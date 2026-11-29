@@ -73,14 +73,11 @@ license in [LICENSE](../../LICENSE).
 
 ## Initialization boundary
 
-This project was initialized locally from a reusable baseline. Its public
-repository is https://github.com/genilab/knowledge-worker; publication of local
-changes remains a separate authorized action.
-Prior-version skills were supplied as references. Their complete topic schema
-was absent from the archive.
+Initialize each clone from its own definitions, installed skills and configured release profile. Give the project controls the confirmed target name and assess each requirement against that checkout. Record the target’s validation results and human decisions before release.
 
 ## Project folders
 
-This project inherits TeamK project layout v1 from TeamK. See the [layout guide](../../skills/document-maintain/docs/project-layout.md).
+The `assets/core/` directory holds documentation for the core components, including the project definitions, requirements and validation record. A clone uses the configured project identity and the bundled [project layout v1](../../skills/document-maintain/docs/project-layout.md).
 
-- `knowledge/` Knowledge topics, their source records and derived reports.
+- `knowledge/` Topic overviews and their registered source records.
+- `reports/` Cited knowledge reports created on request and listed in the master index.

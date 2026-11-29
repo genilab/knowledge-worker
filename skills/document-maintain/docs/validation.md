@@ -8,8 +8,8 @@
   configured operational and release needs rather than a fixed document set.
 - README delegation [PASSED] -- The workflow delegates an applicable public
   README to `readme-maintain`.
-- QA ownership [PASSED] -- Workflow step 5 routes full-project evidence to project-verify and preserves its project assets/docs/validation.md; documentation maintenance does not regenerate the QA assessment.
-- Documentation ownership [PASSED] -- Workflow step 1 writes project controls to the owning project assets/docs/; missing project access blocks writes and skill-package docs remain with their skills. Static inspection.
+- QA ownership [PASSED] -- Workflow step 5 routes full-project evidence to project-verify and preserves its project assets/core/validation.md; documentation maintenance does not regenerate the QA assessment.
+- Documentation ownership [PASSED] -- Workflow step 1 writes project controls to the owning project assets/core/; missing project access blocks writes and skill-package docs remain with their skills. Static inspection.
 
 - Current package alignment [PASSED] -- Package files, name, trigger and catalog links checked. The documentation workflow locates the three project controls and routes skill evidence to the index.
 - Format [PASSED] -- Frontmatter, heading and ordered definition criteria pass structural checks.
@@ -18,4 +18,4 @@
 - Operation [PASSED] -- The workflow identifies project controls, requirement evidence and skill-alignment routing; assessment is instruction-level.
 - Master-index scope [PASSED] -- Instructions exclude project controls from knowledge-report tables where that index structure is configured.
 - Code validation [PASSED] -- Writing tests exercise quoted text, fenced code, retained sources, guide drift, missing links and repeat installation.
-- Layout inheritance [PASSED] -- Project layout v1 passed in this root. Regression tests rejected misplaced controls, undocumented folders, nested packages, stale dispatcher routes and parent drift.
+- Layout inheritance [PASSED] -- Project layout v1 passed in a relocated checkout with its own identity. Regression tests rejected misplaced controls, undocumented folders, nested packages, invalid routes, mismatched project names, external control files and guide drift.

@@ -1,4 +1,4 @@
-"""Check the TeamK project layout from an independent project root."""
+"""Check the project layout from an independent project root."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -8,8 +8,8 @@ from inherit_writing import FILES
 
 ROOT = Path(__file__).resolve().parents[3]
 GUIDE = "skills/document-maintain/docs/project-layout.md"
-GUIDE_DIGEST = "d7ca179f24a64833b07fd324be6abaec2dd80ce11a1aa5a7036b8258a2b5032d"
-CONTROLS = [f"assets/docs/{name}.md" for name in ("definitions", "requirements", "validation")]
+GUIDE_DIGEST = "f8902214b171d5b260e84729c58d8a342bbb212705ff37629b280c8351a7fd19"
+CONTROLS = [f"assets/core/{name}.md" for name in ("definitions", "requirements", "validation")]
 AGENT_SECTIONS = ["## Operations", "### Operating cycle", "### Action dispatcher"]
 QA_SECTIONS = ["## Pending Actions", "## Latest Automated Validation", "## Validation Status"]
 ROOT_DOCUMENTS = {"AGENTS.md", "INDEX.md", "README.md", "LICENSE.md", "CONTRIBUTING.md",
@@ -63,12 +63,13 @@ def check_profile(root, definitions, read, errors):
         if not any(p.suffix.lower() in {".svg", ".png", ".jpg", ".jpeg", ".webp", ".pdf"}
                    for p in (root / "assets/diagrams").glob("*") if p.is_file()):
             errors.append("assets/diagrams/: public project needs a project infographic")
+    return config.get("project", "").strip().strip("'\"")
 
 
 def check_root(root, definitions, errors):
     folders = re.search(r"^## Project folders\n(.*?)(?=^## |\Z)", definitions, re.M | re.S)
     declared = set(re.findall(r"^- `([^/`]+)/`\s+\S", folders[1], re.M)) if folders else set()
-    if not folders or "TeamK project layout v1" not in definitions:
+    if not folders or "project layout v1" not in definitions.casefold():
         errors.append(f"{CONTROLS[0]}: record the layout version and Project folders section")
     for path in sorted(root.iterdir()):
         if path.name.startswith(".") or path.name == "__pycache__":
@@ -76,14 +77,14 @@ def check_root(root, definitions, errors):
         if path.is_dir() and path.name not in {"assets", "skills"} | declared:
             errors.append(f"{path.name}/: undocumented project folder")
         if path.suffix.lower() == ".md" and path.name not in ROOT_DOCUMENTS:
-            errors.append(f"{path.name}: move project control or guide to assets/docs/")
+            errors.append(f"{path.name}: move project control or guide to assets/core/")
 
 
 def check_packages(root, read, errors):
     packages = {p.parent.name for p in root.glob("skills/*/SKILL.md")}
     for name in sorted(packages):
         package = root / "skills" / name
-        for rel in ["docs/definitions.md", "docs/validation.md"]:
+        for rel in ["SKILL.md", "docs/definitions.md", "docs/validation.md"]:
             read(f"skills/{name}/{rel}")
         for file in package.rglob("*.md"):
             rel = file.relative_to(package)
@@ -116,6 +117,13 @@ def check_packages(root, read, errors):
     return packages
 
 
+def check_project_title(path, body, project_name, errors):
+    content = re.sub(r"\A---\n.*?\n---(?:\n|$)", "", body, count=1, flags=re.S)
+    title = content.lstrip().partition("\n")[0].strip()
+    if not project_name or not re.match(rf"^# {re.escape(project_name)}(?:$|[\s:–—])", title, re.I):
+        errors.append(f"{path}: heading must identify the configured project")
+
+
 def check_dispatcher(agents, packages, errors):
     if not ordered_sections(agents, AGENT_SECTIONS):
         errors.append("AGENTS.md: missing, duplicate or unordered Operations sections")
@@ -139,8 +147,8 @@ def check_records(requirements, validation, errors):
             errors.append(f"{CONTROLS[1]}: invalid requirement ID or status in {item[:45]}")
         else:
             ids.append(identifier[1])
-    if len(ids) != len(set(ids)) or not any("TeamK project layout v1" in row[0] for row in rows):
-        errors.append(f"{CONTROLS[1]}: require unique IDs and an inherited layout requirement")
+    if len(ids) != len(set(ids)) or not any("project layout v1" in row[0].casefold() for row in rows):
+        errors.append(f"{CONTROLS[1]}: require unique IDs and a project layout requirement")
     if not ordered_sections(validation, QA_SECTIONS):
         errors.append(f"{CONTROLS[2]}: missing, duplicate or unordered validation sections")
     review = validation.partition("## Validation Status\n")[2]
@@ -156,10 +164,14 @@ def check_records(requirements, validation, errors):
 
 
 def validate(root, baseline=None):
+    root = root.resolve()
     errors = []
 
     def read(relative):
         file = root / relative
+        if not file.resolve().is_relative_to(root):
+            errors.append(f"{relative}: project control resolves outside the checkout")
+            return ""
         if not file.is_file() or not file.stat().st_size:
             errors.append(f"{relative}: missing or empty")
             return ""
@@ -168,12 +180,15 @@ def validate(root, baseline=None):
     agents = read("AGENTS.md")
     read("INDEX.md")
     guide = root / GUIDE
-    if not guide.is_file() or hashlib.sha256(guide.read_bytes()).hexdigest() != GUIDE_DIGEST:
-        errors.append(f"{GUIDE}: missing or modified TeamK project layout v1")
+    if not guide.resolve().is_relative_to(root) or not guide.is_file() or hashlib.sha256(guide.read_bytes()).hexdigest() != GUIDE_DIGEST:
+        errors.append(f"{GUIDE}: missing or modified project layout v1")
     definitions, requirements, validation = (read(path) for path in CONTROLS)
-    check_profile(root, definitions, read, errors)
+    project_name = check_profile(root, definitions, read, errors)
     check_root(root, definitions, errors)
     packages = check_packages(root, read, errors)
+    for path, body in zip(CONTROLS, (definitions, requirements, validation), strict=True):
+        check_project_title(path, body, project_name, errors)
+    check_project_title("AGENTS.md", agents, project_name, errors)
     check_dispatcher(agents, packages, errors)
     check_records(requirements, validation, errors)
 
@@ -181,16 +196,16 @@ def validate(root, baseline=None):
         for rel in FILES:
             source, local = baseline / rel, root / rel
             if not source.is_file() or not local.is_file() or source.read_bytes() != local.read_bytes():
-                errors.append(f"{rel}: differs from parent baseline or file missing")
+                errors.append(f"{rel}: differs from supplied baseline or file missing")
     return errors
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, default=ROOT)
-    parser.add_argument("--baseline", type=Path, help="compare portable files with the immediate parent")
+    parser.add_argument("--baseline", type=Path, help="optionally compare portable files with a supplied checkout")
     args = parser.parse_args()
     problems = validate(args.project.resolve(), args.baseline)
     if problems:
         raise SystemExit("\n".join(problems))
-    print("TeamK project layout v1 passed.")
+    print("Project layout v1 passed.")

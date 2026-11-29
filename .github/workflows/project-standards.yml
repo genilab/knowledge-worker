@@ -1,4 +1,4 @@
-name: TeamK project standards
+name: Project standards
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read

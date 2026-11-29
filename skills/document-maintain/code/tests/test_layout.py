@@ -1,3 +1,4 @@
+import re
 import shutil
 import sys
 import tempfile
@@ -43,6 +44,26 @@ class LayoutTests(unittest.TestCase):
         errors = "\n".join(validate(self.project))
         self.assertIn("direct children", errors)
         self.assertIn("unresolved skill owner", errors)
+
+    def test_renamed_project_updates_all_control_titles(self):
+        definitions = self.project / CONTROLS[0]
+        source = definitions.read_text()
+        original = re.search(r"^project:[ \t]*(.+)$", source, re.M)[1].strip().strip("'\"")
+        target_name = original + " Renamed"
+        config = re.sub(r"^project:.*$", lambda _: f"project: {target_name}", source, count=1, flags=re.M)
+        definitions.write_text(config)
+        for name in ["AGENTS.md", *CONTROLS]:
+            with self.subTest(name=name):
+                self.assertIn(f"{name}: heading must identify the configured project", validate(self.project))
+                path = self.project / name
+                path.write_text(re.sub(r"^# .+$", lambda _: f"# {target_name} {path.stem}", path.read_text(), count=1, flags=re.M))
+        self.assertEqual(validate(self.project), [])
+
+    def test_control_must_resolve_inside_checkout(self):
+        agents = self.project / "AGENTS.md"
+        agents.unlink()
+        agents.symlink_to(ROOT / "AGENTS.md")
+        self.assertTrue(any("outside the checkout" in error for error in validate(self.project)))
 
     def test_parent_drift(self):
         (self.project / GUIDE).write_text("Local replacement\n")

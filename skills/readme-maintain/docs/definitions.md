@@ -15,7 +15,7 @@ the approved evidence is included in the next project-validation gate.
 
 The required order is centered title and catchphrase, infographic, centered
 banners, overview with centered cycle and benefits, getting started, and
-available actions. The banner baseline is Agent Skills, Python version, skill
+available actions. Getting started covers collaborative initialization, commands for saving to the user’s optional GitHub repository and a one- or two-sentence summary of the supported update method. The banner baseline is Agent Skills, Python version, skill
 count, and license, using applicable values supported by target evidence.
 Folder structure and a separate limitations section are not defaults. Explain
 material limitations where needed; examples require a human request and evidence.
