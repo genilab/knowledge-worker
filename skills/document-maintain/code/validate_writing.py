@@ -25,8 +25,9 @@ def prose_files(root):
             rel = path.relative_to(root)
             if path.is_symlink() or path.suffix.lower() not in {".md", ".markdown"} or rel == GUIDE:
                 continue
-            if rel.parts[0] == "knowledge" and "source" in rel.parts and (
-                "original" in rel.parts or not name.endswith("_info.md")
+            parts = rel.parts[1:] if rel.parts[:2] == ("assets", "knowledge") else rel.parts
+            if parts[0] == "knowledge" and "source" in parts and (
+                "original" in parts or not name.endswith("_info.md")
             ):
                 continue
             yield path

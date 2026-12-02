@@ -6,7 +6,7 @@ Produce an attributed knowledge report for an explicit request and make it disco
 
 ## Operation
 
-Read registered evidence, create a local report and register it in the existing Knowledge reports table. The default location is `reports/{report-id}.md`. This instruction-only package requires no runtime.
+Read registered evidence, create a local report and register it in the existing Knowledge reports table. The default location is `assets/reports/{report-id}.md`. Create its asset group on first use. This instruction-only package requires no runtime.
 
 ## Requirements
 

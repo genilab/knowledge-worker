@@ -7,14 +7,15 @@ topics. No topic-linking feature or separate topic index is required.
 ## Layout
 
 ```text
-knowledge/{topic-id}/
+assets/knowledge/{topic-id}/
 ├── info.md
 └── source/
     ├── {document-id}_info.md
     └── {document-id}_source.md    # only when a transcription is useful
 ```
 
-A newly created topic contains `info.md` and an empty `source/` subfolder.
+Create `assets/knowledge/` when creating the first topic. A newly created topic
+contains `info.md` and an empty `source/` subfolder.
 Each registered document adds one `source/{document-id}_info.md`. A
 transcription is optional and its decision is made separately for each document.
 Do not create `ideas.md` or `references.md` as part of the base format. Original

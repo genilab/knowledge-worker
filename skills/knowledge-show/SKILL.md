@@ -5,7 +5,7 @@ description: Show topics and source-backed information without changing files.
 
 # Show Knowledge
 
-Read [the knowledge schema](../topic-create/docs/knowledge-schema.md), owned by topic-create. Resolve the project root as the directory containing this package’s `skills/` tree, and use its `knowledge/` directory and root `INDEX.md`. Resolve paths relative to that root, not to a machine-specific location. The knowledge directory may be absent in a fresh clone; topic creation creates it when needed. Reject path escapes and symlinks outside the root.
+Read [the knowledge schema](../topic-create/docs/knowledge-schema.md), owned by topic-create. Resolve the project root from the package's `skills/` tree. Use the root `INDEX.md` to locate topics, which normally live under `assets/knowledge/`. Read valid indexed records from earlier layouts in place and report that they need migration. Reject path escapes and symlinks outside the root.
 
 ## Workflow
 

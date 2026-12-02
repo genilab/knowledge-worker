@@ -17,7 +17,7 @@ before changing a remote or publishing; never push to the inherited source
 remote merely because it is configured. Reassess copied validation statuses
 against the target rather than treating source evidence as target acceptance.
 
-Apply the [project layout](../document-maintain/docs/project-layout.md). Declare the layout version and domain folders in the target definitions. Adapt the titles and contents of all three project controls, AGENTS.md, guide labels, templates and action routes to the confirmed identity and installed skills. Derive requirements from the target purpose and record its own verification results. Record the local validation results in the target’s own evidence.
+Apply the [project layout](../document-maintain/docs/project-layout.md). Declare the layout version and the paths of all project-specific asset groups under `assets/` in the target definitions. Create a group when an operation first needs it. Adapt the titles and contents of all three project controls, AGENTS.md, guide labels, templates and action routes to the confirmed identity and installed skills. Derive requirements from the target purpose and record the local validation results in the target’s own evidence.
 
 ## Initialization workflow
 
@@ -93,7 +93,7 @@ A GitHub copy is optional. When the user requests one, confirm their repository 
 
 1. Read the skill-source URL and last applied revision from the target definitions or its initialization evidence. For an older clone, recover them from verified Git history and remotes. Resolve ambiguous provenance with the user. A personal publishing remote can differ from the original source.
 2. Fetch the source’s default branch or requested release into a temporary checkout and pin the commit being reviewed. Compare reusable skill packages at each package’s last applied revision (initially the clone’s starting commit), the fetched revision and the current target, including uncommitted edits. Identify upstream additions, changes and removals separately from target-only packages and customizations.
-3. Show the relevant changes and dependencies. Let the user select the packages to refresh. Preserve local edits and present overlapping changes or proposed removals for a decision. If a skill expects a different core layout or other changes outside the skill package, explain the dependency before applying it.
+3. Show the relevant changes and dependencies. Let the user select the packages to refresh. Preserve local edits and present overlapping changes or proposed removals for a decision. If a skill expects a different asset layout, identify the affected definitions, packages and records before applying it. Route an authorized move through the layout guide and verify local links before completing the refresh.
 4. Apply the selected changes to the target packages and reconcile only their catalog entries and dispatcher routes. Keep the knowledge records, reports, master index and publishing remotes intact. Validate the result with the target’s layout, writing and catalog checks and affected package tests. Record the applied source revision per refreshed package in the target definitions so skipped or failed updates remain eligible on the next refresh. Report applied, skipped and conflicting packages. A repeat with no new changes needs no writes.
 
 ## Post-initialization plan

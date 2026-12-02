@@ -8,7 +8,8 @@ from inherit_writing import FILES
 
 ROOT = Path(__file__).resolve().parents[3]
 GUIDE = "skills/document-maintain/docs/project-layout.md"
-GUIDE_DIGEST = "f8902214b171d5b260e84729c58d8a342bbb212705ff37629b280c8351a7fd19"
+LAYOUT = "Project layout v2"
+GUIDE_DIGEST = "f6b6acbb84da87964914b343118476afa26d58fa6489a343f815afb0482429ad"
 CONTROLS = [f"assets/core/{name}.md" for name in ("definitions", "requirements", "validation")]
 AGENT_SECTIONS = ["## Operations", "### Operating cycle", "### Action dispatcher"]
 QA_SECTIONS = ["## Pending Actions", "## Latest Automated Validation", "## Validation Status"]
@@ -66,18 +67,39 @@ def check_profile(root, definitions, read, errors):
     return config.get("project", "").strip().strip("'\"")
 
 
-def check_root(root, definitions, errors):
+def check_folders(root, definitions, errors):
     folders = re.search(r"^## Project folders\n(.*?)(?=^## |\Z)", definitions, re.M | re.S)
-    declared = set(re.findall(r"^- `([^/`]+)/`\s+\S", folders[1], re.M)) if folders else set()
-    if not folders or "project layout v1" not in definitions.casefold():
-        errors.append(f"{CONTROLS[0]}: record the layout version and Project folders section")
+    declared = set(re.findall(r"^- `((?:assets/)?[^/`\n]+)/`[^\S\n]+\S", folders[1], re.M)) if folders else set()
+    root_folders = {name for name in declared if "/" not in name}
+    asset_groups = {name.removeprefix("assets/") for name in declared if name.startswith("assets/")}
+    asset_groups.update({"core", "diagrams"})
+    operational_folders = asset_groups | {"knowledge", "reports"}
+    if not folders or LAYOUT.casefold() not in definitions.casefold():
+        errors.append(f"{CONTROLS[0]}: record {LAYOUT} and the Project folders section")
+    for name in sorted(root_folders & operational_folders):
+        errors.append(f"{CONTROLS[0]}: declare operational folder as assets/{name}/")
     for path in sorted(root.iterdir()):
         if path.name.startswith(".") or path.name == "__pycache__":
             continue
-        if path.is_dir() and path.name not in {"assets", "skills"} | declared:
-            errors.append(f"{path.name}/: undocumented project folder")
+        if path.is_dir():
+            if path.name in operational_folders:
+                errors.append(f"{path.name}/: move operational assets to assets/{path.name}/")
+            elif path.name not in {"assets", "skills"} | root_folders:
+                errors.append(f"{path.name}/: undocumented project folder")
         if path.suffix.lower() == ".md" and path.name not in ROOT_DOCUMENTS:
             errors.append(f"{path.name}: move project control or guide to assets/core/")
+
+    assets = root / "assets"
+    if assets.is_symlink():
+        errors.append("assets/: use a project-owned asset directory")
+    elif assets.is_dir():
+        for path in sorted(assets.iterdir()):
+            if path.name.startswith("."):
+                continue
+            if not path.is_dir() or not path.resolve().is_relative_to(assets):
+                errors.append(f"assets/{path.name}: use a directory within assets/")
+            elif path.name not in asset_groups:
+                errors.append(f"assets/{path.name}/: declare asset group in {CONTROLS[0]}")
 
 
 def check_packages(root, read, errors):
@@ -147,7 +169,7 @@ def check_records(requirements, validation, errors):
             errors.append(f"{CONTROLS[1]}: invalid requirement ID or status in {item[:45]}")
         else:
             ids.append(identifier[1])
-    if len(ids) != len(set(ids)) or not any("project layout v1" in row[0].casefold() for row in rows):
+    if len(ids) != len(set(ids)) or not any(LAYOUT.casefold() in row[0].casefold() for row in rows):
         errors.append(f"{CONTROLS[1]}: require unique IDs and a project layout requirement")
     if not ordered_sections(validation, QA_SECTIONS):
         errors.append(f"{CONTROLS[2]}: missing, duplicate or unordered validation sections")
@@ -181,10 +203,10 @@ def validate(root, baseline=None):
     read("INDEX.md")
     guide = root / GUIDE
     if not guide.resolve().is_relative_to(root) or not guide.is_file() or hashlib.sha256(guide.read_bytes()).hexdigest() != GUIDE_DIGEST:
-        errors.append(f"{GUIDE}: missing or modified project layout v1")
+        errors.append(f"{GUIDE}: missing or modified {LAYOUT}")
     definitions, requirements, validation = (read(path) for path in CONTROLS)
     project_name = check_profile(root, definitions, read, errors)
-    check_root(root, definitions, errors)
+    check_folders(root, definitions, errors)
     packages = check_packages(root, read, errors)
     for path, body in zip(CONTROLS, (definitions, requirements, validation), strict=True):
         check_project_title(path, body, project_name, errors)
@@ -208,4 +230,4 @@ if __name__ == "__main__":
     problems = validate(args.project.resolve(), args.baseline)
     if problems:
         raise SystemExit("\n".join(problems))
-    print("Project layout v1 passed.")
+    print(f"{LAYOUT} passed.")

@@ -1,6 +1,6 @@
 # Knowledge-worker project instructions
 
-Knowledge-worker organizes supplied documents by topic so people and agents can find evidence and create cited reports. Each topic lives at `knowledge/{topic}/`. The [master index](INDEX.md) lists reports first and topics second.
+Knowledge-worker organizes supplied documents by topic so people and agents can find evidence and create cited reports. Topics live in `assets/knowledge/` and reports in `assets/reports/`. The [master index](INDEX.md) lists reports first and topics second.
 
 Start with the [project definitions](assets/core/definitions.md) for identity, purpose and configuration, the [requirements](assets/core/requirements.md) for acceptance criteria and the [validation record](assets/core/validation.md) for evidence and human decisions. Resolve paths from this repository. When initializing a clone, use its confirmed target name, release profile and destination, and reassess copied evidence.
 
@@ -52,6 +52,8 @@ Apply the [writing guide](skills/document-maintain/docs/writing-style.md) to pro
 
 Follow the [project layout](skills/document-maintain/docs/project-layout.md). Run `python3 -B skills/document-maintain/code/validate_layout.py` from the project root during validation and verification.
 
+Put each operational asset group under `assets/`. Record its project-relative path in the project definitions and create the directory when first needed.
+
 Implement approved work in bounded steps. Preserve source provenance, project-specific customizations and independent repository boundaries. Use configured project-relative paths and source-only capabilities only where applicable. Record human acceptance only after explicit confirmation. Obtain explicit authorization for publication to the configured destination.
 
 Do not create directory-level README files as navigation or placeholders. Keep
@@ -62,6 +64,6 @@ created from knowledge, followed by a Knowledge topics table. Project control
 documents are linked above, not listed as knowledge reports. Topic creation
 preserves the reports table. Report creation adds its entry while preserving
 the topic table and other content. Do not create
-a topic index under `knowledge/`.
+a topic index under `assets/knowledge/`.
 A README requires an applicable project release profile or a direct request;
 create a nested README only when the user explicitly requests one.

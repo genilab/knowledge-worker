@@ -24,7 +24,7 @@ learn, search and use a topic-structured knowledge base for reports.
 
 ## Knowledge model
 
-The knowledge base lives under `knowledge/{topic}/`. The [knowledge schema](../../skills/topic-create/docs/knowledge-schema.md)
+The knowledge base lives under `assets/knowledge/{topic}/`. The [knowledge schema](../../skills/topic-create/docs/knowledge-schema.md)
 defines one topic `info.md` and a `source/` subfolder containing one
 `{document}_info.md` per registered document, with an optional
 `{document}_source.md` transcription. The master
@@ -77,7 +77,9 @@ Initialize each clone from its own definitions, installed skills and configured 
 
 ## Project folders
 
-The `assets/core/` directory holds documentation for the core components, including the project definitions, requirements and validation record. A clone uses the configured project identity and the bundled [project layout v1](../../skills/document-maintain/docs/project-layout.md).
+The `assets/` directory holds the groups of files Knowledge-worker maintains or generates in its operations. A clone uses its own project identity and the bundled [project layout v2](../../skills/document-maintain/docs/project-layout.md). Create additional asset groups under `assets/` when a workflow needs them.
 
-- `knowledge/` Topic overviews and their registered source records.
-- `reports/` Cited knowledge reports created on request and listed in the master index.
+- `assets/core/` Project definitions, requirements and validation evidence.
+- `assets/diagrams/` Project diagrams and briefs.
+- `assets/knowledge/` Topic overviews and their registered source records.
+- `assets/reports/` Cited knowledge reports created on request and listed in the master index.

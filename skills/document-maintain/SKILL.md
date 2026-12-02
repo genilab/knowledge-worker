@@ -9,7 +9,7 @@ Use the bundled [writing guide](docs/writing-style.md) for authored prose. Use t
 
 Use for `Maintain documentation {project}`.
 
-Apply the [project layout](docs/project-layout.md) when creating or updating project documentation. Record additional domain folders in project definitions. Run the layout checker after changes to controls, folders or routes.
+Apply the [project layout](docs/project-layout.md) when creating or updating project documentation. Declare operational asset groups under `assets/` in the project definitions. Apply the guide's migration steps when a layout revision moves existing assets. Run the layout checker after changes to controls, folders or routes.
 
 ## Workflow
 

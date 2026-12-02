@@ -79,7 +79,7 @@ Ask the agent to `Refresh project skills` to review updates from Knowledge-worke
 These are requests to the agent, not shell commands. Detailed workflows are in the [skills catalog](skills/INDEX.md).
 
 - `Show knowledge [ALL or topic]` displays available topics or a topic's source-backed information without changing files.
-- `Create topic {name}` creates a topic overview and adds it to the master index.
+- `Create topic {name}` creates a topic overview under `assets/knowledge/` and adds it to the master index.
 - `Learn info about {topic}` registers each supplied document, retains its source reference, and updates the topic summary and document list.
 - `Search knowledge {query} [in {topic}]` finds supporting records and returns cited findings and gaps in chat.
-- `Create report {purpose} [from {topics}]` saves a cited report locally and registers it in the master report table for review.
+- `Create report {purpose} [from {topics}]` saves a cited report under `assets/reports/` and registers it in the master report table for review.

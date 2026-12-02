@@ -36,8 +36,10 @@ confirmations unless their content or dependencies have changed.
    unavailable, record PENDING unless another check failed. Mark PASS when all
    applicable checks pass. Route findings to the index owner for correction.
    When the project's master index is configured with knowledge-report and topic
-   tables, inventory Markdown reports under `reports/` (or the report directory
-   specified in target definitions) and topic overviews under `knowledge/`. Compare
+   tables, inventory Markdown reports under `assets/reports/` or the report asset
+   group specified in target definitions. Inventory topic overviews under
+   `assets/knowledge/`. Flag records or index links left at root-level legacy
+   locations. Compare
    each inventory against its table in both directions. Project control documents are not knowledge reports;
    preserve both tables and report missing, stale or misclassified entries.
 4. Assess the project end to end against definitions, requirements, actual

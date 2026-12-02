@@ -18,11 +18,12 @@ class WritingTests(unittest.TestCase):
     def test_source_records(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            source = root / 'knowledge/paper/source'
-            source.mkdir(parents=True)
-            for name in ['manuscript.md', 'input_source.md', 'input_info.md']:
-                (source / name).touch()
-            self.assertEqual(list(prose_files(root)), [source / 'input_info.md'])
+            source_dirs = [root / 'assets/knowledge/paper/source', root / 'knowledge/earlier-topic/source']
+            for source in source_dirs:
+                source.mkdir(parents=True)
+                for name in ['manuscript.md', 'input_source.md', 'input_info.md']:
+                    (source / name).touch()
+            self.assertCountEqual(prose_files(root), [source / 'input_info.md' for source in source_dirs])
 
     def test_install_rerun_and_drift(self):
         with tempfile.TemporaryDirectory() as tmp:
