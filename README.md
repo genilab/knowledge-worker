@@ -1,8 +1,8 @@
 <h1 align="center">Knowledge-worker</h1>
 
-<p align="center">A multi-agent system for managing a graph-based knowledge base organized by topic.</p>
+<p align="center">Agent workflows for organizing sources by topic and writing cited reports.</p>
 
-![Documents, information, and conversations flow through an agent-based knowledge-worker cycle into a managed knowledge graph database](assets/diagrams/knowledge-worker-two-loop-architecture-v2.png)
+![Documents, information, and conversations feed a four-stage knowledge workflow with human review and topic-based records](assets/diagrams/knowledge-worker-two-loop-architecture-v2.png)
 
 <p align="center">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent-Skills-teal">
@@ -15,7 +15,7 @@
 
 Knowledge-worker stores each topic in a folder of Markdown records. A topic overview links to its documents, each document retains its source, and reports cite the records behind their findings. Reusable agent skills guide this work in a local clone.
 
-The cycle works as follows:
+The diagram shows a conceptual view of the knowledge base. A single agent can run the workflows using the files in the checkout.
 
 <p align="center"><strong>Create a topic → Learn information → Search information → Create reports</strong></p>
 
@@ -23,12 +23,9 @@ Each action can be requested independently when its preconditions are met. A hum
 
 ### Why do we need this?
 
-Knowledge-worker is designed to help people and agents:
-
-- **Keep knowledge traceable:** preserve sources and connect claims to their supporting material.
-- **Work with human oversight:** make decisions, uncertainties, and review points visible.
-- **Well-structured knowledge topics.** Each topic has a summary and document list; its `source/` folder holds document records with source references and descriptions, plus optional useful transcriptions.
-- **Clear agent workflows.** The project documents actions, their owning skills, and human handoffs. The intended multi-agent structure can evolve without requiring parallel workers or a separate agent runtime for the defined workflows.
+- **Keep knowledge traceable.** Preserve sources and connect claims to their supporting material.
+- **Review work as it progresses.** Use the summaries, evidence gaps, and citations to check findings.
+- **Find records by topic.** Use each topic's summary and document list to locate source descriptions and available transcriptions.
 
 ## Getting started
 
@@ -82,7 +79,7 @@ Ask the agent to `Refresh project skills` to review updates from Knowledge-worke
 These are requests to the agent, not shell commands. Detailed workflows are in the [skills catalog](skills/INDEX.md).
 
 - `Show knowledge [ALL or topic]` displays available topics or a topic's source-backed information without changing files.
-- `Create topic {name}` creates an empty knowledge node and adds it to the master index.
+- `Create topic {name}` creates a topic overview and adds it to the master index.
 - `Learn info about {topic}` registers each supplied document, retains its source reference, and updates the topic summary and document list.
 - `Search knowledge {query} [in {topic}]` finds supporting records and returns cited findings and gaps in chat.
 - `Create report {purpose} [from {topics}]` saves a cited report locally and registers it in the master report table for review.
